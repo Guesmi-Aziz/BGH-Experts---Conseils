@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { CheckCircle2, Eye, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, Loader2 } from 'lucide-react';
 import { Dialog } from '../ui/Dialog';
 
 export const DECISION_OPTIONS = {
@@ -26,7 +26,7 @@ export const DECISION_OPTIONS = {
 
 const MIN_LENGTH = 10;
 
-export function DecisionDialog({ decision, anomalyId, open, onClose, onSubmit, submitting }) {
+export function DecisionDialog({ decision, anomalyId, open, onClose, onSubmit, submitting, submitError }) {
   const [reason, setReason] = useState('');
   const [touched, setTouched] = useState(false);
   const fieldId = useId();
@@ -66,6 +66,15 @@ export function DecisionDialog({ decision, anomalyId, open, onClose, onSubmit, s
       tone={option.tone}
     >
       <form onSubmit={handleSubmit} noValidate>
+        {submitError && (
+          <div className="callout callout--danger" role="alert">
+            <AlertCircle size={18} aria-hidden="true" />
+            <div>
+              <p className="callout__title">La décision n’a pas été enregistrée</p>
+              <p>{submitError.message} Votre justification est conservée, vous pouvez réessayer.</p>
+            </div>
+          </div>
+        )}
         <div className={`field ${touched && error ? 'field--invalid' : ''}`}>
           <label htmlFor={fieldId} className="field__label">
             Justification de la décision <span aria-hidden="true" className="req">*</span>
@@ -75,7 +84,7 @@ export function DecisionDialog({ decision, anomalyId, open, onClose, onSubmit, s
             rows={4}
             value={reason}
             required
-            autoFocus
+            data-autofocus
             disabled={submitting}
             placeholder={option.placeholder}
             aria-invalid={touched && Boolean(error)}

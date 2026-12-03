@@ -103,14 +103,15 @@ export function SourceDataTable({
                   {columns.map((key) => {
                     const display = renderValue(key, record[key]);
                     const missing = display === null;
-                    const flagged = fieldFlagged(key) && (hl?.fields || !missing);
+                    // Whole-row mode (no field info): flag every value, and a missing value is shown as such.
+                    const flagged = fieldFlagged(key);
                     return (
                       <td
                         key={key}
                         className={[key === 'id' ? 'mono' : '', flagged ? 'cell-flagged' : ''].join(' ')}
                       >
                         {missing ? (
-                          hl?.fields?.includes(key) && missingIsSuspicious ? (
+                          flagged && missingIsSuspicious ? (
                             <span className="missing missing--flagged">
                               <AlertTriangle size={13} aria-hidden="true" /> Manquant
                             </span>

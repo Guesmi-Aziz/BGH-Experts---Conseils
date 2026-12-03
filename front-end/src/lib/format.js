@@ -31,8 +31,10 @@ export const formatSigned = (value) => {
 /** "12 places disponibles" / "1 place disponible" using optional backend unit labels. */
 export const unitLabel = (result, value) => {
   const labels = result?.unitLabels;
-  if (labels) return Math.abs(value) <= 1 ? labels.singular : labels.plural;
-  return result?.unit ?? '';
+  const singular = typeof value === 'number' && Math.abs(value) < 2; // French: 0 and 1 are singular
+  if (labels) return singular ? labels.singular : labels.plural;
+  const unit = result?.unit ?? '';
+  return singular && unit.endsWith('s') ? unit.slice(0, -1) : unit;
 };
 
 export const withUnit = (result, value, { signed = false } = {}) => {

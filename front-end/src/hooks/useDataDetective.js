@@ -37,7 +37,16 @@ export function useDataDetective(resultId) {
 /** Anomaly detail page: detail, source evidence and the result context. */
 export function useAnomalyDetails(resultId, anomalyId) {
   const overview = useResultOverview(resultId);
-  const anomaly = useAsync(() => dataDetectiveApi.getAnomaly(anomalyId), [anomalyId]);
+  // The list item (endpoint 3) carries validationRule / highlightedFields in the
+  // spec contract; the detail (endpoint 4) may not. Merge both, detail wins.
+  const anomaly = useAsync(async () => {
+    const [detail, list] = await Promise.all([
+      dataDetectiveApi.getAnomaly(anomalyId),
+      dataDetectiveApi.getAnomalies(resultId).catch(() => null),
+    ]);
+    const listItem = list?.anomalies?.find((a) => a.id === anomalyId);
+    return { ...listItem, ...detail };
+  }, [resultId, anomalyId]);
   const sources = useAsync(
     () => dataDetectiveApi.getSources(resultId).then((r) => r.records ?? []),
     [resultId],

@@ -1,9 +1,15 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { FlaskConical, LayoutDashboard, SearchCheck } from 'lucide-react';
 import { isMockApi } from '../../services/dataDetectiveApi';
 import { DEFAULT_RESULT_ID as RESULT_ID } from '../../services/config';
 
 export function AppLayout() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="app">
       <a href="#main" className="skip-link">Aller au contenu</a>

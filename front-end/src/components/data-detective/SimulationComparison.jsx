@@ -5,7 +5,7 @@ import { Skeleton } from '../ui/Skeleton';
 
 const trend = (d) => (typeof d !== 'number' || d === 0 ? 'flat' : d > 0 ? 'up' : 'down');
 
-export function SimulationComparison({ result, simulation, loading, error, onRun }) {
+export function SimulationComparison({ result, simulation, loading, error, onRun, accepted }) {
   const hasRun = Boolean(simulation);
 
   return (
@@ -61,7 +61,8 @@ export function SimulationComparison({ result, simulation, loading, error, onRun
               <p className="sim-card__value">{formatNumber(simulation.estimatedValue)}</p>
               <p className="sim-card__unit">{unitLabel(result, simulation.estimatedValue)}</p>
               <span className="sim-card__tag sim-card__tag--sim">
-                <FlaskConical size={13} aria-hidden="true" /> Simulation — non appliquée
+                <FlaskConical size={13} aria-hidden="true" />
+                {accepted ? 'Estimation — correction acceptée' : 'Simulation — non appliquée'}
               </span>
             </div>
           </div>
@@ -113,8 +114,9 @@ export function SimulationComparison({ result, simulation, loading, error, onRun
           )}
 
           <p className="sim-disclaimer">
-            Ceci est une estimation. Le résultat initial et les données sources restent inchangés tant
-            qu’aucune décision n’est validée.
+            {accepted
+              ? 'Correction acceptée : le recalcul officiel du résultat est effectué par le serveur. Les données sources d’origine restent consultables.'
+              : 'Ceci est une estimation. Le résultat initial et les données sources restent inchangés tant qu’aucune décision n’est validée.'}
           </p>
         </div>
       )}

@@ -21,6 +21,7 @@ export default function AnomalyPage() {
   const { submit, submitting } = useDecision(anomalyId);
   const toast = useToast();
   const [dialog, setDialog] = useState({ open: false, decision: null });
+  const [submitError, setSubmitError] = useState(null);
 
   const a = anomaly.data;
   const evidence = useMemo(
@@ -36,6 +37,7 @@ export default function AnomalyPage() {
   const backToOverview = `/data-detective/${encodeURIComponent(resultId)}`;
 
   const handleSubmit = async (reason) => {
+    setSubmitError(null);
     try {
       const response = await submit({ decision: dialog.decision, reason });
       setDialog((d) => ({ ...d, open: false }));
@@ -46,6 +48,7 @@ export default function AnomalyPage() {
       await refresh();
     } catch (error) {
       // Keep the dialog open so the reason is not lost; nothing is marked as done.
+      setSubmitError(error);
       toast.error('La décision n’a pas été enregistrée', error.message);
     }
   };
@@ -128,6 +131,7 @@ export default function AnomalyPage() {
             loading={simulation.loading}
             error={simulation.error}
             onRun={simulation.run}
+            accepted={a?.status === 'ACCEPTED'}
           />
         </div>
 
@@ -138,7 +142,10 @@ export default function AnomalyPage() {
                 anomaly={a}
                 decisions={decisions}
                 simulated={Boolean(simulation.data)}
-                onDecide={(decision) => setDialog({ open: true, decision })}
+                onDecide={(decision) => {
+                  setSubmitError(null);
+                  setDialog({ open: true, decision });
+                }}
               />
               <ProposedCorrection correction={a.proposedCorrection} />
               <AnomalyInfo anomaly={a} />
@@ -154,6 +161,7 @@ export default function AnomalyPage() {
         decision={dialog.decision}
         anomalyId={anomalyId}
         submitting={submitting}
+        submitError={submitError}
         onClose={() => setDialog((d) => ({ ...d, open: false }))}
         onSubmit={handleSubmit}
       />
