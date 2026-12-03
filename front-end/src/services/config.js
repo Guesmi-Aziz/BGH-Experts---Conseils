@@ -10,4 +10,4 @@ export const MOCK_LATENCY_MS = Number(env.VITE_MOCK_LATENCY_MS ?? 450);
 export const MOCK_FAIL_DECISIONS = env.VITE_MOCK_FAIL_DECISIONS === 'true';
 
 /** Result shown on the host dashboard (the one users can verify). */
-export const DEFAULT_RESULT_ID = env.VITE_RESULT_ID || 'RESULT-001';
+export const DEFAULT_RESULT_ID = env.VITE_RESULT_ID || 'EXPO-CDB-2026-11';

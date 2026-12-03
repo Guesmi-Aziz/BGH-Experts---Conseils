@@ -3,14 +3,19 @@ import express from 'express';
 import { createRepository } from './db/repository.js';
 import { seedDatabase } from './db/seed.js';
 import { createDataDetectiveService } from './dataDetectiveService.js';
+import { createSessionService } from './sessionService.js';
 import { HttpError } from './errors.js';
 import { dataDetectiveRouter } from './routes/dataDetective.js';
+import { sessionsRouter } from './routes/sessions.js';
 
 /** Builds the Express app on an open database. Seeds it if empty and runs detection. */
 export function createApp({ db, corsOrigins = [] }) {
   seedDatabase(db);
-  const service = createDataDetectiveService(createRepository(db), db);
+  const repo = createRepository(db);
+  const service = createDataDetectiveService(repo, db);
   service.syncAnomalies();
+  // New sessions are checked immediately, like a real data-quality pipeline would.
+  const sessions = createSessionService(repo, { onSessionAdded: () => service.syncAnomalies() });
 
   const app = express();
   app.disable('x-powered-by');
@@ -18,6 +23,7 @@ export function createApp({ db, corsOrigins = [] }) {
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+  app.use('/api', sessionsRouter(sessions));
   app.use('/api/data-detective', dataDetectiveRouter(service));
 
   app.use((req, res) => res.status(404).json({ message: `Route introuvable : ${req.method} ${req.path}` }));

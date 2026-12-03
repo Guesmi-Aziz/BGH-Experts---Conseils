@@ -25,7 +25,7 @@ export default function AnomalyPage() {
 
   const a = anomaly.data;
   const evidence = useMemo(
-    () => (sources.data ?? []).filter((r) => a?.affectedRecords?.includes(r.id)),
+    () => (sources.data?.records ?? []).filter((r) => a?.affectedRecords?.includes(r.id)),
     [sources.data, a],
   );
   const highlights = useMemo(() => (a ? buildHighlights([a]) : {}), [a]);
@@ -107,15 +107,16 @@ export default function AnomalyPage() {
               <FileSearch size={18} aria-hidden="true" /> Preuves — données sources
             </h2>
             <p className="panel__subtitle">
-              Enregistrements d’origine concernés, sans aucune modification. Les valeurs suspectes sont surlignées.
+              Sessions d’origine concernées, telles que reçues, sans aucune modification. Les valeurs suspectes sont surlignées.
             </p>
             <SourceDataTable
               records={sources.data && a ? evidence : undefined}
+              fields={sources.data?.fields}
               highlights={highlights}
               loading={sources.loading || anomaly.loading}
               error={sources.error}
               onRetry={sources.reload}
-              caption={`Enregistrements concernés par ${anomalyId}`}
+              caption={`Sessions concernées par ${anomalyId}`}
             />
             {a?.originalData && (
               <details className="raw">

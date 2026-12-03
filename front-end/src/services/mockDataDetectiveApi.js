@@ -1,17 +1,12 @@
 /**
- * In-memory mock backend. It mimics the real API contract (same routes'
- * semantics and payload shapes) so the UI can be demonstrated without the
- * backend. State lives for the lifetime of the page; reload to reset the demo.
- *
- * All "business" values (statistics, simulation results, statuses) are
- * produced here, on the mock-backend side — never in UI components.
+ * In-memory mock backend for offline demos. Its data is a snapshot exported
+ * from the real backend (back-end: `npm run export:mock`), so every number
+ * shown in mock mode was computed by the backend. Decisions are kept in
+ * memory for the lifetime of the page; reload to reset.
  */
-import { createMockDatabase } from '../mocks/dataDetectiveMock';
+import snapshot from '../mocks/dataDetectiveMock.generated.json';
 import { ApiError } from './httpClient';
 import { MOCK_FAIL_DECISIONS, MOCK_LATENCY_MS } from './config';
-
-const db = createMockDatabase();
-let historySeq = 0;
 
 const clone = (value) => structuredClone(value);
 const delay = (ms = MOCK_LATENCY_MS) =>
@@ -20,108 +15,102 @@ const delay = (ms = MOCK_LATENCY_MS) =>
 const RESOLVED = new Set(['ACCEPTED', 'REJECTED']);
 const DECISION_TO_STATUS = { ACCEPT: 'ACCEPTED', REVIEW: 'NEEDS_REVIEW', REJECT: 'REJECTED' };
 
+const state = {
+  statuses: Object.fromEntries(snapshot.anomalies.map((a) => [a.id, a.status])),
+  history: [],
+};
+
 function assertResult(resultId) {
-  if (resultId !== db.result.id) {
-    throw new ApiError(`Résultat ${resultId} introuvable.`, { status: 404 });
-  }
+  if (resultId !== snapshot.resultId) throw new ApiError(`Résultat ${resultId} introuvable.`, { status: 404 });
+}
+function assertAnomaly(anomalyId) {
+  if (!state.statuses[anomalyId]) throw new ApiError(`Anomalie ${anomalyId} introuvable.`, { status: 404 });
 }
 
-function findAnomaly(anomalyId) {
-  const anomaly = db.anomalies.find((a) => a.id === anomalyId);
-  if (!anomaly) throw new ApiError(`Anomalie ${anomalyId} introuvable.`, { status: 404 });
-  return anomaly;
+/** Mirrors the backend: statistics follow statuses; current value = original + accepted (independent) impacts. */
+function overview() {
+  const o = clone(snapshot.overview);
+  const ids = Object.keys(state.statuses);
+  const resolved = ids.filter((id) => RESOLVED.has(state.statuses[id])).length;
+  const accepted = ids.filter((id) => state.statuses[id] === 'ACCEPTED');
+  o.statistics = { ...o.statistics, resolved, pending: ids.length - resolved };
+  o.result.verificationStatus = ids.length - resolved > 0 ? 'TO_VERIFY' : 'VERIFIED';
+  o.result.appliedCorrections = accepted;
+  o.result.currentValue =
+    o.result.originalValue + accepted.reduce((sum, id) => sum + snapshot.simulations[id].difference, 0);
+  return o;
 }
-
-function statistics() {
-  const resolved = db.anomalies.filter((a) => RESOLVED.has(a.status)).length;
-  return {
-    totalRecords: db.records.length,
-    anomalies: db.anomalies.length,
-    resolved,
-    pending: db.anomalies.length - resolved,
-  };
-}
-
-// eslint-disable-next-line no-unused-vars
-const toListItem = ({ simulation, explanation, originalData, proposedCorrection, ...rest }) => rest;
 
 export const mockDataDetectiveApi = {
   async getOverview(resultId) {
     await delay();
     assertResult(resultId);
-    return clone({ result: db.result, statistics: statistics() });
+    return overview();
   },
 
   async getSources(resultId) {
     await delay();
     assertResult(resultId);
-    return clone({ records: db.records });
+    return clone(snapshot.sources);
   },
 
   async getAnomalies(resultId) {
     await delay();
     assertResult(resultId);
-    return clone({ anomalies: db.anomalies.map(toListItem) });
+    return { anomalies: snapshot.anomalies.map((a) => ({ ...clone(a), status: state.statuses[a.id] })) };
   },
 
   async getAnomaly(anomalyId) {
     await delay();
-    // eslint-disable-next-line no-unused-vars
-    const { simulation, ...detail } = findAnomaly(anomalyId);
-    return clone(detail);
+    assertAnomaly(anomalyId);
+    return { ...clone(snapshot.details[anomalyId]), status: state.statuses[anomalyId] };
   },
 
   async simulateCorrection(anomalyId, resultId) {
     await delay(MOCK_LATENCY_MS * 1.6);
     assertResult(resultId);
-    return clone(findAnomaly(anomalyId).simulation);
+    assertAnomaly(anomalyId);
+    return clone(snapshot.simulations[anomalyId]);
   },
 
   async submitDecision(anomalyId, { decision, reason }) {
     await delay(MOCK_LATENCY_MS * 1.3);
     if (MOCK_FAIL_DECISIONS) {
-      throw new ApiError('Le serveur n’a pas pu enregistrer la décision (erreur simulée).', {
-        status: 500,
-      });
+      throw new ApiError('Le serveur n’a pas pu enregistrer la décision (erreur simulée).', { status: 500 });
     }
-    const anomaly = findAnomaly(anomalyId);
+    assertAnomaly(anomalyId);
     const newStatus = DECISION_TO_STATUS[decision];
     if (!newStatus) throw new ApiError(`Décision inconnue : ${decision}.`, { status: 400 });
-    if (!reason || !reason.trim()) {
-      throw new ApiError('Une justification est obligatoire.', { status: 400 });
-    }
-    if (RESOLVED.has(anomaly.status)) {
-      throw new ApiError('Cette anomalie a déjà été traitée.', { status: 409 });
-    }
+    if (!reason?.trim()) throw new ApiError('Une justification est obligatoire.', { status: 400 });
+    const previousStatus = state.statuses[anomalyId];
+    if (RESOLVED.has(previousStatus)) throw new ApiError('Cette anomalie a déjà été traitée.', { status: 409 });
 
     const createdAt = new Date().toISOString();
-    const previousStatus = anomaly.status;
-    anomaly.status = newStatus;
-    historySeq += 1;
-    db.history.unshift({
-      id: `HIST-${String(historySeq).padStart(3, '0')}`,
-      anomalyId,
-      decision,
-      previousStatus,
-      newStatus,
-      reason: reason.trim(),
-      user: 'Analyste (démo)',
-      createdAt,
-    });
-
-    return clone({
-      success: true,
-      anomalyId,
-      status: newStatus,
-      decision,
-      reason: reason.trim(),
-      createdAt,
-    });
+    state.statuses[anomalyId] = newStatus;
+    const id = `HIST-${String(state.history.length + 1).padStart(3, '0')}`;
+    state.history.unshift({ id, anomalyId, decision, previousStatus, newStatus, reason: reason.trim(), user: 'Analyste Surfrider', createdAt });
+    return { success: true, id, anomalyId, status: newStatus, previousStatus, decision, reason: reason.trim(), createdAt };
   },
 
   async getHistory(resultId) {
     await delay();
     assertResult(resultId);
-    return clone({ history: db.history });
+    return { history: clone(state.history) };
+  },
+};
+
+export const mockSessionsApi = {
+  async getSpots() {
+    await delay();
+    return clone(snapshot.spots);
+  },
+  async getSessions() {
+    await delay();
+    return { sessions: clone(snapshot.sessions) };
+  },
+  async addSession() {
+    await delay();
+    // Detection runs on the backend only: never fake it in the browser.
+    throw new ApiError('L’ajout de session nécessite le backend (mode démo hors ligne en lecture seule).', { status: 503 });
   },
 };

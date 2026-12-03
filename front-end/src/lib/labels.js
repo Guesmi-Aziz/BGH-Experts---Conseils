@@ -25,19 +25,16 @@ export const DECISIONS = {
   REJECT: { label: 'Correction rejetée', tone: 'neutral' },
 };
 
-export const RECORD_STATUSES = {
-  CONFIRMED: 'Confirmée',
-  CANCELLED: 'Annulée',
-  PENDING: 'En attente',
-};
-
-/** Column labels for source records. Unknown keys fall back to the raw key. */
+/** Fallback column labels when the backend does not send `fields`. */
 export const RECORD_FIELDS = {
-  id: 'Enregistrement',
-  reservationId: 'Réservation',
+  id: 'Session',
+  waterman: 'Surfeur·euse',
   date: 'Date',
-  status: 'Statut',
-  cancelledAt: 'Annulée le',
+  startTime: 'Début',
+  endTime: 'Fin',
+  declaredDuration: 'Durée déclarée',
+  waveHeight: 'Vagues (m)',
+  submittedAt: 'Reçue le',
 };
 
 export const lookup = (table, code) => table[code] ?? { label: code ?? '—', tone: 'neutral' };

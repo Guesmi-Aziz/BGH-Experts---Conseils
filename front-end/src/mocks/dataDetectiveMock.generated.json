@@ -1,0 +1,1472 @@
+{
+  "generatedBy": "back-end/src/scripts/exportFrontendMock.js",
+  "resultId": "EXPO-CDB-2026-11",
+  "overview": {
+    "result": {
+      "id": "EXPO-CDB-2026-11",
+      "name": "Temps d’exposition cumulé",
+      "description": "Temps total passé dans l’eau par les surfeur·euse·s à la Côte des Basques (Biarritz) en novembre 2026, hors saison de surveillance officielle des eaux de baignade.",
+      "spot": "COTE DES BASQUES",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30",
+      "unit": "minutes",
+      "unitLabels": {
+        "singular": "dans l’eau",
+        "plural": "dans l’eau"
+      },
+      "spotLabel": "Côte des Basques",
+      "originalValue": 4265,
+      "calculationRule": "Somme des durées de baignade déclarées de 45 sessions (1 session sans durée non comptée) — Côte des Basques, du 01/11/2026 au 30/11/2026",
+      "inputs": [
+        {
+          "label": "Sessions comptées",
+          "value": 45,
+          "unit": "sessions"
+        },
+        {
+          "label": "Sessions sans durée (non comptées)",
+          "value": 1,
+          "unit": "sessions"
+        },
+        {
+          "label": "Durée moyenne par session",
+          "value": 95,
+          "unit": "minutes"
+        }
+      ],
+      "calculatedAt": "2026-11-30T16:48:00Z",
+      "currentValue": 4265,
+      "appliedCorrections": [],
+      "verificationStatus": "TO_VERIFY"
+    },
+    "statistics": {
+      "totalRecords": 46,
+      "anomalies": 3,
+      "resolved": 0,
+      "pending": 3
+    }
+  },
+  "sources": {
+    "records": [
+      {
+        "id": "SES-001",
+        "waterman": "sara.k",
+        "date": "2026-11-01",
+        "startTime": "08:30",
+        "endTime": "09:55",
+        "declaredDuration": "01:25",
+        "waveHeight": 1.26,
+        "submittedAt": "2026-11-01T09:14:00Z"
+      },
+      {
+        "id": "SES-002",
+        "waterman": "nina.p",
+        "date": "2026-11-01",
+        "startTime": "09:15",
+        "endTime": "10:35",
+        "declaredDuration": "01:20",
+        "waveHeight": 1.3,
+        "submittedAt": "2026-11-01T11:01:00Z"
+      },
+      {
+        "id": "SES-003",
+        "waterman": "hugo.d",
+        "date": "2026-11-01",
+        "startTime": "09:30",
+        "endTime": "10:55",
+        "declaredDuration": "01:25",
+        "waveHeight": 1.3,
+        "submittedAt": "2026-11-01T10:28:00Z"
+      },
+      {
+        "id": "SES-004",
+        "waterman": "jon.a",
+        "date": "2026-11-01",
+        "startTime": "10:15",
+        "endTime": "12:35",
+        "declaredDuration": "02:20",
+        "waveHeight": 1.32,
+        "submittedAt": "2026-11-01T12:30:00Z"
+      },
+      {
+        "id": "SES-005",
+        "waterman": "jon.a",
+        "date": "2026-11-02",
+        "startTime": "08:15",
+        "endTime": "10:30",
+        "declaredDuration": "02:15",
+        "waveHeight": 1.24,
+        "submittedAt": "2026-11-02T10:39:00Z"
+      },
+      {
+        "id": "SES-006",
+        "waterman": "inaki.z",
+        "date": "2026-11-02",
+        "startTime": "10:15",
+        "endTime": "11:20",
+        "declaredDuration": "01:05",
+        "waveHeight": 1.18,
+        "submittedAt": "2026-11-02T11:23:00Z"
+      },
+      {
+        "id": "SES-007",
+        "waterman": "sara.k",
+        "date": "2026-11-03",
+        "startTime": "11:00",
+        "endTime": "12:55",
+        "declaredDuration": "01:55",
+        "waveHeight": 1.02,
+        "submittedAt": "2026-11-03T12:53:00Z"
+      },
+      {
+        "id": "SES-008",
+        "waterman": "hugo.d",
+        "date": "2026-11-03",
+        "startTime": "15:00",
+        "endTime": "16:35",
+        "declaredDuration": "01:35",
+        "waveHeight": 0.98,
+        "submittedAt": "2026-11-03T16:51:00Z"
+      },
+      {
+        "id": "SES-009",
+        "waterman": "lea.b",
+        "date": "2026-11-11",
+        "startTime": "08:00",
+        "endTime": "09:15",
+        "declaredDuration": "01:15",
+        "waveHeight": 0.74,
+        "submittedAt": "2026-11-11T09:41:00Z"
+      },
+      {
+        "id": "SES-010",
+        "waterman": "inaki.z",
+        "date": "2026-11-11",
+        "startTime": "09:15",
+        "endTime": "10:35",
+        "declaredDuration": "01:20",
+        "waveHeight": 0.78,
+        "submittedAt": "2026-11-11T10:08:00Z"
+      },
+      {
+        "id": "SES-011",
+        "waterman": "sara.k",
+        "date": "2026-11-11",
+        "startTime": "15:30",
+        "endTime": "17:20",
+        "declaredDuration": "01:50",
+        "waveHeight": 0.8,
+        "submittedAt": "2026-11-11T16:48:00Z"
+      },
+      {
+        "id": "SES-012",
+        "waterman": "maite.l",
+        "date": "2026-11-13",
+        "startTime": "08:15",
+        "endTime": "10:30",
+        "declaredDuration": "02:15",
+        "waveHeight": 0.82,
+        "submittedAt": "2026-11-13T10:47:00Z"
+      },
+      {
+        "id": "SES-013",
+        "waterman": "inaki.z",
+        "date": "2026-11-13",
+        "startTime": "09:45",
+        "endTime": "11:00",
+        "declaredDuration": "01:15",
+        "waveHeight": 0.82,
+        "submittedAt": "2026-11-13T10:25:00Z"
+      },
+      {
+        "id": "SES-014",
+        "waterman": "inaki.z",
+        "date": "2026-11-13",
+        "startTime": "09:45",
+        "endTime": "11:00",
+        "declaredDuration": "01:15",
+        "waveHeight": 0.82,
+        "submittedAt": "2026-11-13T10:25:47Z"
+      },
+      {
+        "id": "SES-016",
+        "waterman": "tom.e",
+        "date": "2026-11-13",
+        "startTime": "15:45",
+        "endTime": "17:05",
+        "declaredDuration": "01:20",
+        "waveHeight": 0.8,
+        "submittedAt": "2026-11-13T16:51:00Z"
+      },
+      {
+        "id": "SES-015",
+        "waterman": "lea.b",
+        "date": "2026-11-13",
+        "startTime": "15:45",
+        "endTime": "17:45",
+        "declaredDuration": "02:00",
+        "waveHeight": 0.8,
+        "submittedAt": "2026-11-13T17:58:00Z"
+      },
+      {
+        "id": "SES-017",
+        "waterman": "tom.e",
+        "date": "2026-11-15",
+        "startTime": "15:30",
+        "endTime": "16:35",
+        "declaredDuration": "01:05",
+        "waveHeight": 0.78,
+        "submittedAt": "2026-11-15T16:03:00Z"
+      },
+      {
+        "id": "SES-018",
+        "waterman": "inaki.z",
+        "date": "2026-11-15",
+        "startTime": "15:45",
+        "endTime": "16:55",
+        "declaredDuration": "01:10",
+        "waveHeight": 0.78,
+        "submittedAt": "2026-11-15T16:09:00Z"
+      },
+      {
+        "id": "SES-019",
+        "waterman": "lea.b",
+        "date": "2026-11-15",
+        "startTime": "15:45",
+        "endTime": "16:55",
+        "declaredDuration": "01:10",
+        "waveHeight": 0.78,
+        "submittedAt": "2026-11-15T16:49:00Z"
+      },
+      {
+        "id": "SES-020",
+        "waterman": "sara.k",
+        "date": "2026-11-16",
+        "startTime": "10:45",
+        "endTime": "11:55",
+        "declaredDuration": "01:10",
+        "waveHeight": 1.96,
+        "submittedAt": "2026-11-16T11:27:00Z"
+      },
+      {
+        "id": "SES-021",
+        "waterman": "inaki.z",
+        "date": "2026-11-16",
+        "startTime": "11:00",
+        "endTime": "11:55",
+        "declaredDuration": "00:55",
+        "waveHeight": 1.88,
+        "submittedAt": "2026-11-16T11:13:00Z"
+      },
+      {
+        "id": "SES-022",
+        "waterman": "jon.a",
+        "date": "2026-11-16",
+        "startTime": "12:30",
+        "endTime": "14:55",
+        "declaredDuration": "02:25",
+        "waveHeight": 1.78,
+        "submittedAt": "2026-11-16T14:34:00Z"
+      },
+      {
+        "id": "SES-023",
+        "waterman": "hugo.d",
+        "date": "2026-11-16",
+        "startTime": "14:45",
+        "endTime": "15:35",
+        "declaredDuration": "00:50",
+        "waveHeight": 1.62,
+        "submittedAt": "2026-11-16T14:58:00Z"
+      },
+      {
+        "id": "SES-024",
+        "waterman": "nina.p",
+        "date": "2026-11-17",
+        "startTime": "11:15",
+        "endTime": "12:15",
+        "declaredDuration": "01:00",
+        "waveHeight": 1.44,
+        "submittedAt": "2026-11-17T11:34:00Z"
+      },
+      {
+        "id": "SES-026",
+        "waterman": "lea.b",
+        "date": "2026-11-18",
+        "startTime": "08:00",
+        "endTime": "09:30",
+        "declaredDuration": "01:30",
+        "waveHeight": 2.68,
+        "submittedAt": "2026-11-18T09:16:00Z"
+      },
+      {
+        "id": "SES-025",
+        "waterman": "inaki.z",
+        "date": "2026-11-18",
+        "startTime": "08:00",
+        "endTime": "09:35",
+        "declaredDuration": "01:35",
+        "waveHeight": 2.68,
+        "submittedAt": "2026-11-18T09:59:00Z"
+      },
+      {
+        "id": "SES-028",
+        "waterman": "tom.e",
+        "date": "2026-11-18",
+        "startTime": "08:15",
+        "endTime": "09:45",
+        "declaredDuration": "01:30",
+        "waveHeight": 2.68,
+        "submittedAt": "2026-11-18T09:50:00Z"
+      },
+      {
+        "id": "SES-027",
+        "waterman": "sara.k",
+        "date": "2026-11-18",
+        "startTime": "08:15",
+        "endTime": "10:10",
+        "declaredDuration": "01:55",
+        "waveHeight": 2.68,
+        "submittedAt": "2026-11-18T10:04:00Z"
+      },
+      {
+        "id": "SES-029",
+        "waterman": "jon.a",
+        "date": "2026-11-18",
+        "startTime": "09:15",
+        "endTime": "11:10",
+        "declaredDuration": "01:55",
+        "waveHeight": 2.78,
+        "submittedAt": "2026-11-18T11:01:00Z"
+      },
+      {
+        "id": "SES-030",
+        "waterman": "inaki.z",
+        "date": "2026-11-21",
+        "startTime": "09:00",
+        "endTime": "10:05",
+        "declaredDuration": "01:05",
+        "waveHeight": 1.96,
+        "submittedAt": "2026-11-21T09:15:00Z"
+      },
+      {
+        "id": "SES-032",
+        "waterman": "tom.e",
+        "date": "2026-11-21",
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "declaredDuration": "04:30",
+        "waveHeight": 1.96,
+        "submittedAt": "2026-11-21T10:25:00Z"
+      },
+      {
+        "id": "SES-031",
+        "waterman": "sara.k",
+        "date": "2026-11-21",
+        "startTime": "12:00",
+        "endTime": "13:25",
+        "declaredDuration": "01:25",
+        "waveHeight": 1.82,
+        "submittedAt": "2026-11-21T12:41:00Z"
+      },
+      {
+        "id": "SES-033",
+        "waterman": "jon.a",
+        "date": "2026-11-23",
+        "startTime": "13:45",
+        "endTime": "16:00",
+        "declaredDuration": "02:15",
+        "waveHeight": 1.9,
+        "submittedAt": "2026-11-23T16:01:00Z"
+      },
+      {
+        "id": "SES-034",
+        "waterman": "inaki.z",
+        "date": "2026-11-24",
+        "startTime": "13:30",
+        "endTime": "14:45",
+        "declaredDuration": "01:15",
+        "waveHeight": 1.14,
+        "submittedAt": "2026-11-24T14:04:00Z"
+      },
+      {
+        "id": "SES-035",
+        "waterman": "jon.a",
+        "date": "2026-11-25",
+        "startTime": "13:30",
+        "endTime": "15:15",
+        "declaredDuration": "01:45",
+        "waveHeight": 2.54,
+        "submittedAt": "2026-11-25T14:50:00Z"
+      },
+      {
+        "id": "SES-036",
+        "waterman": "sara.k",
+        "date": "2026-11-26",
+        "startTime": "14:30",
+        "endTime": "15:40",
+        "declaredDuration": "01:10",
+        "waveHeight": 2,
+        "submittedAt": "2026-11-26T15:17:00Z"
+      },
+      {
+        "id": "SES-037",
+        "waterman": "hugo.d",
+        "date": "2026-11-27",
+        "startTime": "12:00",
+        "endTime": "13:25",
+        "declaredDuration": "01:25",
+        "waveHeight": 0.86,
+        "submittedAt": "2026-11-27T13:18:00Z"
+      },
+      {
+        "id": "SES-038",
+        "waterman": "inaki.z",
+        "date": "2026-11-27",
+        "startTime": "13:45",
+        "endTime": "15:15",
+        "declaredDuration": "01:30",
+        "waveHeight": 0.84,
+        "submittedAt": "2026-11-27T14:43:00Z"
+      },
+      {
+        "id": "SES-039",
+        "waterman": "sara.k",
+        "date": "2026-11-28",
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "declaredDuration": "01:15",
+        "waveHeight": 2.34,
+        "submittedAt": "2026-11-28T10:03:00Z"
+      },
+      {
+        "id": "SES-040",
+        "waterman": "lea.b",
+        "date": "2026-11-28",
+        "startTime": "11:45",
+        "endTime": "13:40",
+        "declaredDuration": "01:55",
+        "waveHeight": 2.46,
+        "submittedAt": "2026-11-28T14:01:00Z"
+      },
+      {
+        "id": "SES-041",
+        "waterman": "nina.p",
+        "date": "2026-11-28",
+        "startTime": "12:00",
+        "endTime": "13:20",
+        "declaredDuration": "01:20",
+        "waveHeight": 2.46,
+        "submittedAt": "2026-11-28T13:15:00Z"
+      },
+      {
+        "id": "SES-042",
+        "waterman": "lea.b",
+        "date": "2026-11-29",
+        "startTime": "13:00",
+        "endTime": "14:20",
+        "declaredDuration": "01:20",
+        "waveHeight": 1.86,
+        "submittedAt": "2026-11-29T14:17:00Z"
+      },
+      {
+        "id": "SES-043",
+        "waterman": "jon.a",
+        "date": "2026-11-30",
+        "startTime": "08:15",
+        "endTime": "10:35",
+        "declaredDuration": "02:20",
+        "waveHeight": 1.72,
+        "submittedAt": "2026-11-30T10:41:00Z"
+      },
+      {
+        "id": "SES-044",
+        "waterman": "inaki.z",
+        "date": "2026-11-30",
+        "startTime": "08:30",
+        "endTime": "09:45",
+        "declaredDuration": "01:15",
+        "waveHeight": 1.72,
+        "submittedAt": "2026-11-30T09:17:00Z"
+      },
+      {
+        "id": "SES-045",
+        "waterman": "lea.b",
+        "date": "2026-11-30",
+        "startTime": "11:15",
+        "endTime": "12:35",
+        "declaredDuration": "01:20",
+        "waveHeight": 1.76,
+        "submittedAt": "2026-11-30T12:35:00Z"
+      },
+      {
+        "id": "SES-046",
+        "waterman": "maite.l",
+        "date": "2026-11-30",
+        "startTime": "15:30",
+        "endTime": null,
+        "declaredDuration": null,
+        "waveHeight": 1.78,
+        "submittedAt": "2026-11-30T16:48:00Z"
+      }
+    ],
+    "fields": [
+      {
+        "key": "id",
+        "label": "Session",
+        "type": "id"
+      },
+      {
+        "key": "waterman",
+        "label": "Surfeur·euse",
+        "type": "text"
+      },
+      {
+        "key": "date",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "key": "startTime",
+        "label": "Début",
+        "type": "time"
+      },
+      {
+        "key": "endTime",
+        "label": "Fin",
+        "type": "time"
+      },
+      {
+        "key": "declaredDuration",
+        "label": "Durée déclarée",
+        "type": "text"
+      },
+      {
+        "key": "submittedAt",
+        "label": "Reçue le",
+        "type": "timestamp"
+      },
+      {
+        "key": "waveHeight",
+        "label": "Vagues (m)",
+        "type": "number"
+      }
+    ]
+  },
+  "anomalies": [
+    {
+      "id": "ANOM-001",
+      "type": "DUPLICATE",
+      "severity": "HIGH",
+      "status": "PENDING",
+      "description": "Session de surf envoyée en double",
+      "validationRule": "Une session de surf (même surfeur·euse, même spot, même date, même heure de début) ne doit être comptée qu’une seule fois.",
+      "affectedRecords": [
+        "SES-013",
+        "SES-014"
+      ],
+      "highlightedFields": [
+        "waterman",
+        "date",
+        "startTime",
+        "submittedAt"
+      ],
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    },
+    {
+      "id": "ANOM-002",
+      "type": "MISSING_DATA",
+      "severity": "MEDIUM",
+      "status": "PENDING",
+      "description": "Durée de baignade manquante",
+      "validationRule": "Chaque session doit indiquer le·la surfeur·euse, la date, l’heure de début et la durée de baignade (hh:mm).",
+      "affectedRecords": [
+        "SES-046"
+      ],
+      "highlightedFields": [
+        "declaredDuration",
+        "endTime"
+      ],
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    },
+    {
+      "id": "ANOM-003",
+      "type": "INCONSISTENT_DATA",
+      "severity": "HIGH",
+      "status": "PENDING",
+      "description": "Durée déclarée incohérente avec les heures de la session",
+      "validationRule": "La durée déclarée doit correspondre à l’écart entre l’heure de début et l’heure de fin (tolérance 15 min), et la fin doit être après le début.",
+      "affectedRecords": [
+        "SES-032"
+      ],
+      "highlightedFields": [
+        "startTime",
+        "endTime",
+        "declaredDuration"
+      ],
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    }
+  ],
+  "details": {
+    "ANOM-001": {
+      "id": "ANOM-001",
+      "type": "DUPLICATE",
+      "severity": "HIGH",
+      "status": "PENDING",
+      "description": "Session de surf envoyée en double",
+      "validationRule": "Une session de surf (même surfeur·euse, même spot, même date, même heure de début) ne doit être comptée qu’une seule fois.",
+      "explanation": "La session de inaki.z du 13/11/2026 à 09h45 a été reçue 2 fois, à 47 secondes d’intervalle (SES-013 à 11:25:00, SES-014 à 11:25:47). C’est typiquement un renvoi automatique de l’application après une perte de réseau sur la plage : 1 h 15 d’exposition est donc comptée en trop.",
+      "affectedRecords": [
+        "SES-013",
+        "SES-014"
+      ],
+      "highlightedFields": [
+        "waterman",
+        "date",
+        "startTime",
+        "submittedAt"
+      ],
+      "originalData": {
+        "waterman": "inaki.z",
+        "date": "2026-11-13",
+        "startTime": "09:45",
+        "copies": 2,
+        "submittedAt": [
+          "2026-11-13T10:25:00Z",
+          "2026-11-13T10:25:47Z"
+        ]
+      },
+      "proposedCorrection": {
+        "action": "EXCLUDE_DUPLICATE",
+        "description": "Ne compter cette session qu’une fois : exclure SES-014 (envoi en double) et conserver SES-013."
+      },
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    },
+    "ANOM-002": {
+      "id": "ANOM-002",
+      "type": "MISSING_DATA",
+      "severity": "MEDIUM",
+      "status": "PENDING",
+      "description": "Durée de baignade manquante",
+      "validationRule": "Chaque session doit indiquer le·la surfeur·euse, la date, l’heure de début et la durée de baignade (hh:mm).",
+      "explanation": "La session SES-046 de maite.l du 30/11/2026 ne comporte pas de durée déclarée ni d’heure de fin (application probablement fermée avant la fin de la session). Elle n’est donc pas comptée dans le temps d’exposition, qui est sous-estimé.",
+      "affectedRecords": [
+        "SES-046"
+      ],
+      "highlightedFields": [
+        "declaredDuration",
+        "endTime"
+      ],
+      "originalData": {
+        "sessionId": "SES-046",
+        "missingFields": [
+          "declaredDuration"
+        ],
+        "startTime": "15:30",
+        "endTime": null
+      },
+      "proposedCorrection": {
+        "action": "ESTIMATE_MEDIAN",
+        "description": "Estimer la durée à 1 h 25, la durée médiane des sessions fiables du spot sur la période (estimation à confirmer avec le surfeur·euse)."
+      },
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    },
+    "ANOM-003": {
+      "id": "ANOM-003",
+      "type": "INCONSISTENT_DATA",
+      "severity": "HIGH",
+      "status": "PENDING",
+      "description": "Durée déclarée incohérente avec les heures de la session",
+      "validationRule": "La durée déclarée doit correspondre à l’écart entre l’heure de début et l’heure de fin (tolérance 15 min), et la fin doit être après le début.",
+      "explanation": "La session SES-032 de tom.e déclare 4 h 30 dans l’eau, mais elle va de 09h30 à 10h45, soit 1 h 15. L’écart de 3 h 15 ressemble à une erreur de saisie.",
+      "affectedRecords": [
+        "SES-032"
+      ],
+      "highlightedFields": [
+        "startTime",
+        "endTime",
+        "declaredDuration"
+      ],
+      "originalData": {
+        "sessionId": "SES-032",
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "declaredDuration": "04:30",
+        "durationFromTimes": 75
+      },
+      "proposedCorrection": {
+        "action": "USE_DURATION_FROM_TIMES",
+        "description": "Retenir la durée calculée à partir des heures (1 h 15) au lieu de la durée déclarée (4 h 30)."
+      },
+      "detectedAt": "2026-12-03T19:58:55.626Z"
+    }
+  },
+  "simulations": {
+    "ANOM-001": {
+      "originalValue": 4265,
+      "estimatedValue": 4190,
+      "difference": -75,
+      "unit": "minutes",
+      "explanation": "La même session était comptée 2 fois. En ne la comptant qu’une seule fois, le temps d’exposition cumulé passe de 71 h 05 à 69 h 50 (−1 h 15). Cette simulation est indépendante des autres anomalies.",
+      "metrics": [
+        {
+          "label": "Temps d’exposition cumulé",
+          "unit": "minutes",
+          "original": 4265,
+          "estimated": 4190,
+          "difference": -75
+        },
+        {
+          "label": "Sessions comptées",
+          "unit": "sessions",
+          "original": 45,
+          "estimated": 44,
+          "difference": -1
+        },
+        {
+          "label": "Durée moyenne par session",
+          "unit": "minutes",
+          "original": 95,
+          "estimated": 95,
+          "difference": 0
+        }
+      ],
+      "isSimulation": true
+    },
+    "ANOM-002": {
+      "originalValue": 4265,
+      "estimatedValue": 4350,
+      "difference": 85,
+      "unit": "minutes",
+      "explanation": "La session SES-046 n’était pas comptée faute de durée. En retenant la durée proposée, le temps d’exposition cumulé passe de 71 h 05 à 72 h 30 (+1 h 25). Cette simulation est indépendante des autres anomalies.",
+      "metrics": [
+        {
+          "label": "Temps d’exposition cumulé",
+          "unit": "minutes",
+          "original": 4265,
+          "estimated": 4350,
+          "difference": 85
+        },
+        {
+          "label": "Sessions comptées",
+          "unit": "sessions",
+          "original": 45,
+          "estimated": 46,
+          "difference": 1
+        },
+        {
+          "label": "Durée moyenne par session",
+          "unit": "minutes",
+          "original": 95,
+          "estimated": 95,
+          "difference": 0
+        }
+      ],
+      "isSimulation": true
+    },
+    "ANOM-003": {
+      "originalValue": 4265,
+      "estimatedValue": 4070,
+      "difference": -195,
+      "unit": "minutes",
+      "explanation": "La durée déclarée de SES-032 contredit ses heures de début et de fin. En retenant la durée réelle, le temps d’exposition cumulé passe de 71 h 05 à 67 h 50 (−3 h 15). Cette simulation est indépendante des autres anomalies.",
+      "metrics": [
+        {
+          "label": "Temps d’exposition cumulé",
+          "unit": "minutes",
+          "original": 4265,
+          "estimated": 4070,
+          "difference": -195
+        },
+        {
+          "label": "Sessions comptées",
+          "unit": "sessions",
+          "original": 45,
+          "estimated": 45,
+          "difference": 0
+        },
+        {
+          "label": "Durée moyenne par session",
+          "unit": "minutes",
+          "original": 95,
+          "estimated": 90,
+          "difference": -5
+        }
+      ],
+      "isSimulation": true
+    }
+  },
+  "spots": {
+    "spots": [
+      {
+        "name": "COTE DES BASQUES",
+        "label": "Côte des Basques",
+        "commune": "Biarritz",
+        "latitude": 43.47868481298,
+        "longitude": -1.56803479326,
+        "officialQuality": "Excellent",
+        "hasConditions": true
+      },
+      {
+        "name": "MILADY",
+        "label": "Milady",
+        "commune": "Biarritz",
+        "latitude": 43.46543050255,
+        "longitude": -1.57652027329,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      },
+      {
+        "name": "MARBELLA",
+        "label": "Marbella",
+        "commune": "Biarritz",
+        "latitude": 43.47038639916,
+        "longitude": -1.57354942156,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      },
+      {
+        "name": "PORT VIEUX",
+        "label": "Port Vieux",
+        "commune": "Biarritz",
+        "latitude": 43.48249803241,
+        "longitude": -1.56779352503,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      },
+      {
+        "name": "GRANDE PLAGE SUD (CASINO)",
+        "label": "Grande Plage Sud (Casino)",
+        "commune": "Biarritz",
+        "latitude": 43.48505455261,
+        "longitude": -1.56165988983,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      },
+      {
+        "name": "GRANDE PLAGE NORD (PALAIS)",
+        "label": "Grande Plage Nord (Palais)",
+        "commune": "Biarritz",
+        "latitude": 43.48771249563,
+        "longitude": -1.55803401663,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      },
+      {
+        "name": "MIRAMAR",
+        "label": "Miramar",
+        "commune": "Biarritz",
+        "latitude": 43.49003730565,
+        "longitude": -1.55418335046,
+        "officialQuality": "Excellent",
+        "hasConditions": false
+      }
+    ],
+    "source": {
+      "name": "Qualité des sites de baignade (data.gouv.fr)",
+      "publisher": "TACCT",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/qualite-des-sites-de-baignade-1/",
+      "note": "Classement officiel de la saison balnéaire (prélèvements estivaux), pas une mesure de novembre."
+    }
+  },
+  "sessions": [
+    {
+      "id": "SES-046",
+      "waterman": "maite.l",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-30",
+      "startTime": "15:30",
+      "endTime": null,
+      "declaredDuration": null,
+      "waveHeight": 1.78,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-30T16:48:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-045",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-30",
+      "startTime": "11:15",
+      "endTime": "12:35",
+      "declaredDuration": "01:20",
+      "waveHeight": 1.76,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-30T12:35:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-043",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-30",
+      "startTime": "08:15",
+      "endTime": "10:35",
+      "declaredDuration": "02:20",
+      "waveHeight": 1.72,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-30T10:41:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-044",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-30",
+      "startTime": "08:30",
+      "endTime": "09:45",
+      "declaredDuration": "01:15",
+      "waveHeight": 1.72,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-30T09:17:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-042",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-29",
+      "startTime": "13:00",
+      "endTime": "14:20",
+      "declaredDuration": "01:20",
+      "waveHeight": 1.86,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-29T14:17:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-040",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-28",
+      "startTime": "11:45",
+      "endTime": "13:40",
+      "declaredDuration": "01:55",
+      "waveHeight": 2.46,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-28T14:01:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-041",
+      "waterman": "nina.p",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-28",
+      "startTime": "12:00",
+      "endTime": "13:20",
+      "declaredDuration": "01:20",
+      "waveHeight": 2.46,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-28T13:15:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-039",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-28",
+      "startTime": "09:30",
+      "endTime": "10:45",
+      "declaredDuration": "01:15",
+      "waveHeight": 2.34,
+      "waterTemperature": 15.1,
+      "submittedAt": "2026-11-28T10:03:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-038",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-27",
+      "startTime": "13:45",
+      "endTime": "15:15",
+      "declaredDuration": "01:30",
+      "waveHeight": 0.84,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-27T14:43:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-037",
+      "waterman": "hugo.d",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-27",
+      "startTime": "12:00",
+      "endTime": "13:25",
+      "declaredDuration": "01:25",
+      "waveHeight": 0.86,
+      "waterTemperature": 15.2,
+      "submittedAt": "2026-11-27T13:18:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-036",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-26",
+      "startTime": "14:30",
+      "endTime": "15:40",
+      "declaredDuration": "01:10",
+      "waveHeight": 2,
+      "waterTemperature": 15.3,
+      "submittedAt": "2026-11-26T15:17:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-035",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-25",
+      "startTime": "13:30",
+      "endTime": "15:15",
+      "declaredDuration": "01:45",
+      "waveHeight": 2.54,
+      "waterTemperature": 15.5,
+      "submittedAt": "2026-11-25T14:50:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-034",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-24",
+      "startTime": "13:30",
+      "endTime": "14:45",
+      "declaredDuration": "01:15",
+      "waveHeight": 1.14,
+      "waterTemperature": 15.6,
+      "submittedAt": "2026-11-24T14:04:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-033",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-23",
+      "startTime": "13:45",
+      "endTime": "16:00",
+      "declaredDuration": "02:15",
+      "waveHeight": 1.9,
+      "waterTemperature": 15.8,
+      "submittedAt": "2026-11-23T16:01:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-031",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-21",
+      "startTime": "12:00",
+      "endTime": "13:25",
+      "declaredDuration": "01:25",
+      "waveHeight": 1.82,
+      "waterTemperature": 16.1,
+      "submittedAt": "2026-11-21T12:41:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-032",
+      "waterman": "tom.e",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-21",
+      "startTime": "09:30",
+      "endTime": "10:45",
+      "declaredDuration": "04:30",
+      "waveHeight": 1.96,
+      "waterTemperature": 16.1,
+      "submittedAt": "2026-11-21T10:25:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-030",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-21",
+      "startTime": "09:00",
+      "endTime": "10:05",
+      "declaredDuration": "01:05",
+      "waveHeight": 1.96,
+      "waterTemperature": 16.1,
+      "submittedAt": "2026-11-21T09:15:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-029",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-18",
+      "startTime": "09:15",
+      "endTime": "11:10",
+      "declaredDuration": "01:55",
+      "waveHeight": 2.78,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-18T11:01:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-027",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-18",
+      "startTime": "08:15",
+      "endTime": "10:10",
+      "declaredDuration": "01:55",
+      "waveHeight": 2.68,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-18T10:04:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-025",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-18",
+      "startTime": "08:00",
+      "endTime": "09:35",
+      "declaredDuration": "01:35",
+      "waveHeight": 2.68,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-18T09:59:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-028",
+      "waterman": "tom.e",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-18",
+      "startTime": "08:15",
+      "endTime": "09:45",
+      "declaredDuration": "01:30",
+      "waveHeight": 2.68,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-18T09:50:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-026",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-18",
+      "startTime": "08:00",
+      "endTime": "09:30",
+      "declaredDuration": "01:30",
+      "waveHeight": 2.68,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-18T09:16:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-024",
+      "waterman": "nina.p",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-17",
+      "startTime": "11:15",
+      "endTime": "12:15",
+      "declaredDuration": "01:00",
+      "waveHeight": 1.44,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-17T11:34:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-023",
+      "waterman": "hugo.d",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-16",
+      "startTime": "14:45",
+      "endTime": "15:35",
+      "declaredDuration": "00:50",
+      "waveHeight": 1.62,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-16T14:58:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-022",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-16",
+      "startTime": "12:30",
+      "endTime": "14:55",
+      "declaredDuration": "02:25",
+      "waveHeight": 1.78,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-16T14:34:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-020",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-16",
+      "startTime": "10:45",
+      "endTime": "11:55",
+      "declaredDuration": "01:10",
+      "waveHeight": 1.96,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-16T11:27:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-021",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-16",
+      "startTime": "11:00",
+      "endTime": "11:55",
+      "declaredDuration": "00:55",
+      "waveHeight": 1.88,
+      "waterTemperature": 16.4,
+      "submittedAt": "2026-11-16T11:13:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-019",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-15",
+      "startTime": "15:45",
+      "endTime": "16:55",
+      "declaredDuration": "01:10",
+      "waveHeight": 0.78,
+      "waterTemperature": 16.5,
+      "submittedAt": "2026-11-15T16:49:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-018",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-15",
+      "startTime": "15:45",
+      "endTime": "16:55",
+      "declaredDuration": "01:10",
+      "waveHeight": 0.78,
+      "waterTemperature": 16.5,
+      "submittedAt": "2026-11-15T16:09:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-017",
+      "waterman": "tom.e",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-15",
+      "startTime": "15:30",
+      "endTime": "16:35",
+      "declaredDuration": "01:05",
+      "waveHeight": 0.78,
+      "waterTemperature": 16.5,
+      "submittedAt": "2026-11-15T16:03:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-015",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-13",
+      "startTime": "15:45",
+      "endTime": "17:45",
+      "declaredDuration": "02:00",
+      "waveHeight": 0.8,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-13T17:58:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-016",
+      "waterman": "tom.e",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-13",
+      "startTime": "15:45",
+      "endTime": "17:05",
+      "declaredDuration": "01:20",
+      "waveHeight": 0.8,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-13T16:51:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-012",
+      "waterman": "maite.l",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-13",
+      "startTime": "08:15",
+      "endTime": "10:30",
+      "declaredDuration": "02:15",
+      "waveHeight": 0.82,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-13T10:47:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-014",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-13",
+      "startTime": "09:45",
+      "endTime": "11:00",
+      "declaredDuration": "01:15",
+      "waveHeight": 0.82,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-13T10:25:47Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-013",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-13",
+      "startTime": "09:45",
+      "endTime": "11:00",
+      "declaredDuration": "01:15",
+      "waveHeight": 0.82,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-13T10:25:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-011",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-11",
+      "startTime": "15:30",
+      "endTime": "17:20",
+      "declaredDuration": "01:50",
+      "waveHeight": 0.8,
+      "waterTemperature": 16.9,
+      "submittedAt": "2026-11-11T16:48:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-010",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-11",
+      "startTime": "09:15",
+      "endTime": "10:35",
+      "declaredDuration": "01:20",
+      "waveHeight": 0.78,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-11T10:08:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-009",
+      "waterman": "lea.b",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-11",
+      "startTime": "08:00",
+      "endTime": "09:15",
+      "declaredDuration": "01:15",
+      "waveHeight": 0.74,
+      "waterTemperature": 16.8,
+      "submittedAt": "2026-11-11T09:41:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-008",
+      "waterman": "hugo.d",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-03",
+      "startTime": "15:00",
+      "endTime": "16:35",
+      "declaredDuration": "01:35",
+      "waveHeight": 0.98,
+      "waterTemperature": 17.1,
+      "submittedAt": "2026-11-03T16:51:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-007",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-03",
+      "startTime": "11:00",
+      "endTime": "12:55",
+      "declaredDuration": "01:55",
+      "waveHeight": 1.02,
+      "waterTemperature": 17.1,
+      "submittedAt": "2026-11-03T12:53:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-006",
+      "waterman": "inaki.z",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-02",
+      "startTime": "10:15",
+      "endTime": "11:20",
+      "declaredDuration": "01:05",
+      "waveHeight": 1.18,
+      "waterTemperature": 17.4,
+      "submittedAt": "2026-11-02T11:23:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-005",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-02",
+      "startTime": "08:15",
+      "endTime": "10:30",
+      "declaredDuration": "02:15",
+      "waveHeight": 1.24,
+      "waterTemperature": 17.4,
+      "submittedAt": "2026-11-02T10:39:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-004",
+      "waterman": "jon.a",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-01",
+      "startTime": "10:15",
+      "endTime": "12:35",
+      "declaredDuration": "02:20",
+      "waveHeight": 1.32,
+      "waterTemperature": 17.5,
+      "submittedAt": "2026-11-01T12:30:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-002",
+      "waterman": "nina.p",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-01",
+      "startTime": "09:15",
+      "endTime": "10:35",
+      "declaredDuration": "01:20",
+      "waveHeight": 1.3,
+      "waterTemperature": 17.5,
+      "submittedAt": "2026-11-01T11:01:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-003",
+      "waterman": "hugo.d",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-01",
+      "startTime": "09:30",
+      "endTime": "10:55",
+      "declaredDuration": "01:25",
+      "waveHeight": 1.3,
+      "waterTemperature": 17.5,
+      "submittedAt": "2026-11-01T10:28:00Z",
+      "origin": "demo"
+    },
+    {
+      "id": "SES-001",
+      "waterman": "sara.k",
+      "spot": "COTE DES BASQUES",
+      "date": "2026-11-01",
+      "startTime": "08:30",
+      "endTime": "09:55",
+      "declaredDuration": "01:25",
+      "waveHeight": 1.26,
+      "waterTemperature": 17.5,
+      "submittedAt": "2026-11-01T09:14:00Z",
+      "origin": "demo"
+    }
+  ]
+}

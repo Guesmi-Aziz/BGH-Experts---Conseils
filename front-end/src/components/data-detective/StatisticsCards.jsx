@@ -3,7 +3,7 @@ import { formatNumber } from '../../lib/format';
 import { Skeleton } from '../ui/Skeleton';
 
 const CARDS = [
-  { key: 'totalRecords', label: 'Enregistrements sources', icon: Database, tone: 'info' },
+  { key: 'totalRecords', label: 'Sessions sources', icon: Database, tone: 'info' },
   { key: 'anomalies', label: 'Anomalies détectées', icon: SearchCheck, tone: 'danger' },
   { key: 'resolved', label: 'Anomalies résolues', icon: CheckCircle2, tone: 'success' },
   { key: 'pending', label: 'En attente de décision', icon: Clock, tone: 'warning' },

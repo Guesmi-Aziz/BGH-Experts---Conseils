@@ -9,7 +9,7 @@ const db = openDatabase(config.dbPath);
 seedDatabase(db, { reset: true });
 createDataDetectiveService(createRepository(db), db).syncAnomalies();
 const counts = db.prepare(
-  'SELECT (SELECT COUNT(*) FROM records) AS records, (SELECT COUNT(*) FROM anomalies) AS anomalies',
+  'SELECT (SELECT COUNT(*) FROM sessions) AS records, (SELECT COUNT(*) FROM anomalies) AS anomalies',
 ).get();
-console.log(`Base réinitialisée : ${counts.records} enregistrements, ${counts.anomalies} anomalies détectées.`);
+console.log(`Base réinitialisée : ${counts.records} sessions, ${counts.anomalies} anomalies détectées.`);
 db.close();

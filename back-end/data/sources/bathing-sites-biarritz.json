@@ -1,0 +1,66 @@
+{
+  "source": "Qualité des sites de baignade (data.gouv.fr)",
+  "publisher": "TACCT",
+  "license": "Licence Ouverte 2.0",
+  "url": "https://www.data.gouv.fr/datasets/qualite-des-sites-de-baignade-1/",
+  "note": "Classement officiel de la saison balnéaire (prélèvements estivaux), pas une mesure de novembre.",
+  "fetchedAt": "2026-12-03T19:49:30.782Z",
+  "sites": [
+    {
+      "name": "COTE DES BASQUES",
+      "commune": "Biarritz",
+      "latitude": 43.47868481298,
+      "longitude": -1.56803479326,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "MILADY",
+      "commune": "Biarritz",
+      "latitude": 43.46543050255,
+      "longitude": -1.57652027329,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "MARBELLA",
+      "commune": "Biarritz",
+      "latitude": 43.47038639916,
+      "longitude": -1.57354942156,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "PORT VIEUX",
+      "commune": "Biarritz",
+      "latitude": 43.48249803241,
+      "longitude": -1.56779352503,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "GRANDE PLAGE SUD (CASINO)",
+      "commune": "Biarritz",
+      "latitude": 43.48505455261,
+      "longitude": -1.56165988983,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "GRANDE PLAGE NORD (PALAIS)",
+      "commune": "Biarritz",
+      "latitude": 43.48771249563,
+      "longitude": -1.55803401663,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    },
+    {
+      "name": "MIRAMAR",
+      "commune": "Biarritz",
+      "latitude": 43.49003730565,
+      "longitude": -1.55418335046,
+      "waterType": "COTIERE",
+      "officialQuality": "Excellent"
+    }
+  ]
+}

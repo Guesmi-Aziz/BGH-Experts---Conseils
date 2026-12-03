@@ -1,66 +1,93 @@
-# Data Detective — Backend
+# SurfLog — Backend (API + Data Detective)
 
-API REST du défi Data Detective : calcul du résultat, détection d'anomalies, simulation de
-corrections et journal des décisions.
+API de l'application de suivi des sessions de surf (sujet national, Surfrider) et du contrôle
+**Data Detective** (défi BGH Experts & Conseils).
 Stack : Node ≥ 22.13, Express, SQLite intégré (`node:sqlite`, aucune installation native).
 
 ```bash
 npm install
-npm run seed    # (ré)initialise la démo : données sources + détection, efface décisions et statuts
+npm run seed    # (ré)initialise la démo : sessions, détection ; efface décisions et sessions ajoutées
 npm start       # http://localhost:3000/api
-npm test        # tests du domaine + de l'API (base en mémoire)
+npm test        # 24 tests : règles, calcul, API (base en mémoire)
 ```
 
-Côté frontend : `VITE_API_URL=http://localhost:3000/api` et `VITE_USE_MOCK=false` (dans `front-end/.env`).
+## Données
 
-## Configuration
-
-| Variable | Défaut | Rôle |
+| Donnée | Nature | Source |
 |---|---|---|
-| `PORT` | `3000` | Port HTTP |
-| `DB_PATH` | `data/data-detective.db` | Fichier SQLite (`:memory:` possible) |
-| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:4173` | Origines autorisées, séparées par des virgules |
+| Sites de baignade de Biarritz + classement officiel | **Réelle** | [data.gouv.fr — Qualité des sites de baignade](https://www.data.gouv.fr/datasets/qualite-des-sites-de-baignade-1/) (TACCT, Licence Ouverte 2.0) |
+| Conditions horaires de novembre 2026 à la Côte des Basques (vagues, houle, eau, vent, air) | **Réelle** | [Open-Meteo](https://open-meteo.com/) Marine + Weather API (CC BY 4.0) |
+| 46 sessions de surf, 8 surfeur·euse·s | **Démonstration** | Générées de façon déterministe à partir des conditions réelles |
 
-## Principes
+Il n'existe pas de jeu de données ouvert de sessions de surf individuelles. C'est justement
+pourquoi Surfrider utilise des fiches papier et a besoin de l'application. Les sessions de
+démonstration sont crédibles :
+- les surfeur·euse·s vont à l'eau de jour, quand la houle est surfable et le vent modéré ;
+- chaque session porte la hauteur de vagues et la température de l'eau réelles à son heure de début ;
+- les surfeur·euse·s sont des pseudonymes.
 
-- **Les données sources ne sont jamais modifiées.** Une correction acceptée est enregistrée comme
-  décision. Elle est appliquée au moment du calcul (`currentValue`), et `originalValue` reste
-  calculé à partir des données brutes.
-- **Tout est calculé.** Le résultat (`48 − 36 = 12`), la règle de calcul, les anomalies et les
-  simulations sont dérivés des enregistrements. Rien n'est figé dans le code.
-- **Détection idempotente.** Elle tourne au démarrage. Chaque anomalie a une empreinte
-  (type + enregistrements concernés), donc les identifiants (`ANOM-001`…), les statuts et les
-  dates de détection sont conservés d'un redémarrage à l'autre.
-- **Décisions transactionnelles.** Le changement de statut et l'entrée d'historique sont écrits
-  ensemble. L'historique est en ajout seul.
+Fichiers :
+- `data/sources/`, avec `npm run fetch:sources` : instantané des données ouvertes, versionné pour
+  que l'application fonctionne hors ligne. Le point marin d'Open-Meteo est la maille au large la
+  plus proche (43.458, −1.625).
+- `data/seed/`, avec `npm run generate:sessions` : sessions générées. Un test vérifie que la
+  régénération donne exactement le fichier versionné.
+- `npm run export:mock` : régénère les données du mode hors ligne du frontend à partir des
+  calculs de ce backend.
 
-## Règles de contrôle (`src/domain/rules.js`)
+## Le contrôle
 
-| Type | Règle | Correction proposée |
-|---|---|---|
-| `DUPLICATE` | Même `reservationId` sur plusieurs enregistrements | Exclure les copies confirmées en trop (garder la première) |
-| `MISSING_DATA` | `reservationId`, `date` ou `status` vide | Garder dans le calcul, faire compléter la donnée (impact 0) |
-| `INCONSISTENT_DATA` | Statut `CONFIRMED` avec une date d'annulation | Exclure l'enregistrement du calcul |
+- **Résultat vérifié** : *Temps d'exposition cumulé* à la Côte des Basques en novembre 2026.
+  Il est égal à la somme des durées de baignade déclarées, soit **71 h 05** sur 45 sessions.
+  Une session sans durée n'est pas comptée.
+- **Règles** (`src/domain/rules.js`) :
 
-Ajouter une règle = ajouter un objet `{ type, validationRule, detect(records) }` à `RULES`.
+| Type | Règle | Correction proposée | Démo |
+|---|---|---|---|
+| `DUPLICATE` | Même surfeur·euse, spot, date et heure de début | Exclure les envois en double, garder le premier | SES-013/014, reçues à 47 s d'intervalle : **−1 h 15** |
+| `MISSING_DATA` | Surfeur·euse, date, début ou durée manquant | Durée tirée des heures si possible, sinon médiane des sessions fiables (estimation) | SES-046 : **+1 h 25** |
+| `INCONSISTENT_DATA` | Durée déclarée ≠ fin − début (tolérance 15 min), ou fin avant début | Retenir la durée calculée à partir des heures | SES-032 déclare 04:30 pour 09h30–10h45 : **−3 h 15** |
 
-## API (`/api/data-detective`)
+- **Détection** : elle tourne au démarrage **et après chaque session reçue**. Envoyer deux fois la
+  même session depuis l'application crée immédiatement une nouvelle anomalie.
+- **Sessions jamais modifiées** :
+  - une correction acceptée est un effet (`exclude` / `overrides`) appliqué au calcul (`currentValue`) ;
+  - `originalValue` reste calculé à partir des données brutes.
+- **Décisions** : le changement de statut et l'entrée d'historique sont écrits dans une seule
+  transaction. L'historique est en ajout seul.
+
+## API
+
+Application (`/api`) :
 
 | Méthode | Route | Notes |
 |---|---|---|
-| GET | `/results/:resultId` | `result` (+ `currentValue`, `appliedCorrections`, `verificationStatus`) et `statistics` |
-| GET | `/results/:resultId/sources` | Enregistrements bruts |
-| GET | `/results/:resultId/anomalies` | Liste (sans correction ni données d'origine) |
-| GET | `/anomalies/:anomalyId` | Détail complet |
-| POST | `/anomalies/:anomalyId/simulate` | `{ resultId }` → lecture seule, avec `metrics` |
+| GET | `/spots` | Sites officiels de Biarritz et leur classement |
+| GET | `/conditions?date=AAAA-MM-JJ` | Conditions horaires réelles (novembre 2026) |
+| GET | `/sessions` | Plus récemment reçues en premier |
+| POST | `/sessions` | `{ waterman, spot, date, startTime, endTime?, declaredDuration? }` → `201`. Le serveur ajoute l'heure de réception et les conditions. |
+
+Data Detective (`/api/data-detective`) :
+
+| Méthode | Route | Notes |
+|---|---|---|
+| GET | `/results/:resultId` | `result` (valeur en minutes, règle, `inputs`, `currentValue`…) et `statistics` |
+| GET | `/results/:resultId/sources` | `{ records, fields }` : sessions concernées et définition des colonnes |
+| GET | `/results/:resultId/anomalies` | Liste |
+| GET | `/anomalies/:anomalyId` | Détail : explication, preuves, correction proposée |
+| POST | `/anomalies/:anomalyId/simulate` | `{ resultId }` → lecture seule ; `difference` et `metrics` en minutes |
 | POST | `/anomalies/:anomalyId/decision` | `{ decision: ACCEPT\|REVIEW\|REJECT, reason, user? }` → `201` |
-| GET | `/results/:resultId/history` | Plus récent en premier |
-| GET | `/api/health` | `{ status: "ok" }` |
+| GET | `/results/:resultId/history` | Journal des décisions |
 
 Erreurs : toujours `{ message }` en français.
-- `400` : validation, JSON invalide, ou `resultId` qui ne correspond pas.
+- `400` : validation ou JSON invalide.
 - `404` : ressource inconnue.
-- `409` : anomalie déjà `ACCEPTED` ou `REJECTED`.
+- `409` : anomalie déjà traitée.
 
-Une anomalie `NEEDS_REVIEW` peut encore être acceptée.
-L'auteur vient de `user` (corps) ou de l'en-tête `X-User`. Par défaut : « Analyste ».
+## Configuration
+
+| Variable | Défaut |
+|---|---|
+| `PORT` | `3000` |
+| `DB_PATH` | `data/data-detective.db` (recréée automatiquement si elle date d'un ancien schéma) |
+| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:4173` |

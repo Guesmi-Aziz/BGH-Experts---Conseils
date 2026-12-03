@@ -1,50 +1,66 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { computeAvailablePlaces } from '../src/domain/calculation.js';
+import { computeExposure } from '../src/domain/calculation.js';
 import { detectAnomalies } from '../src/domain/detection.js';
-import { seedRecords, seedResults } from '../src/db/seedData.js';
+import { humanDuration, minutesBetween, parseHHMM } from '../src/domain/time.js';
+import { conditions, seedSessions } from '../src/db/seedData.js';
+import { generateSessions, SESSIONS_FILE } from '../src/scripts/generateSessions.js';
 
-const result = seedResults[0];
-
-test('original result is computed from raw data: 48 − 36 = 12', () => {
-  const calc = computeAvailablePlaces(result, seedRecords);
-  assert.equal(seedRecords.length, 38);
-  assert.deepEqual(calc, { totalPlaces: 48, countedReservations: 36, availablePlaces: 12 });
+test('time helpers', () => {
+  assert.equal(parseHHMM('01:15'), 75);
+  assert.equal(parseHHMM('1:5'), null);
+  assert.equal(parseHHMM(null), null);
+  assert.equal(minutesBetween('09:30', '10:45'), 75);
+  assert.equal(humanDuration(4265), '71 h 05');
+  assert.equal(humanDuration(-75), '−1 h 15');
+  assert.equal(humanDuration(45, { signed: true }), '+45 min');
 });
 
-test('detection finds exactly the three seeded anomalies, in order', () => {
-  const found = detectAnomalies(seedRecords);
+test('the committed demo sessions are exactly what the generator produces', () => {
+  const committed = JSON.parse(readFileSync(SESSIONS_FILE, 'utf8')).sessions;
+  assert.deepEqual(generateSessions(conditions), committed);
+});
+
+test('exposure is computed from declared durations: 71 h 05 over 45 sessions', () => {
+  assert.equal(seedSessions.length, 46);
+  assert.deepEqual(computeExposure(seedSessions), {
+    exposureMinutes: 4265,
+    countedSessions: 45,
+    sessionsWithoutDuration: 1,
+    averageMinutes: 95,
+  });
+});
+
+test('detection finds exactly the three planted anomalies, in order', () => {
+  const found = detectAnomalies(seedSessions);
   assert.deepEqual(
-    found.map((f) => [f.type, f.affectedRecords]),
+    found.map((f) => [f.type, f.affectedRecords, f.correction.effect]),
     [
-      ['DUPLICATE', ['REC-101', 'REC-102']],
-      ['MISSING_DATA', ['REC-117']],
-      ['INCONSISTENT_DATA', ['REC-133']],
+      ['DUPLICATE', ['SES-013', 'SES-014'], { exclude: ['SES-014'], overrides: {} }],
+      ['MISSING_DATA', ['SES-046'], { exclude: [], overrides: { 'SES-046': 85 } }],
+      ['INCONSISTENT_DATA', ['SES-032'], { exclude: [], overrides: { 'SES-032': 75 } }],
     ],
   );
-  assert.deepEqual(found[0].correction.excludedRecordIds, ['REC-102']);
-  assert.deepEqual(found[1].correction.excludedRecordIds, []);
-  assert.deepEqual(found[2].highlightedFields, ['status', 'cancelledAt']);
+  assert.match(found[0].explanation, /47 secondes/);
 });
 
-test('a genuinely cancelled reservation is not flagged', () => {
-  const records = [{ id: 'A', reservationId: 'R1', date: '2026-12-01', status: 'CANCELLED', cancelledAt: '2026-11-01' }];
-  assert.equal(detectAnomalies(records).length, 0);
+const base = { spot: 'X', date: '2026-11-02', startTime: '10:00', submittedAt: '2026-11-02T11:00:00Z' };
+
+test('missing duration with known times is filled from the times, not estimated', () => {
+  const [f] = detectAnomalies([{ ...base, id: 'A', waterman: 'a', endTime: '11:10', declaredDuration: null }]);
+  assert.equal(f.correction.action, 'FILL_FROM_TIMES');
+  assert.deepEqual(f.correction.effect.overrides, { A: 70 });
 });
 
-test('duplicate where only one copy is confirmed excludes nothing', () => {
-  const records = [
-    { id: 'A', reservationId: 'R1', date: '2026-12-01', status: 'CONFIRMED', cancelledAt: null },
-    { id: 'B', reservationId: 'R1', date: '2026-12-01', status: 'CANCELLED', cancelledAt: '2026-11-01' },
-  ];
-  const [dup] = detectAnomalies(records);
-  assert.equal(dup.severity, 'MEDIUM');
-  assert.deepEqual(dup.correction.excludedRecordIds, []);
+test('a declared duration within tolerance is not flagged; end before start is', () => {
+  assert.equal(detectAnomalies([{ ...base, id: 'A', waterman: 'a', endTime: '11:10', declaredDuration: '01:00' }]).length, 0);
+  const [f] = detectAnomalies([{ ...base, id: 'B', waterman: 'b', endTime: '09:00', declaredDuration: '01:00' }]);
+  assert.equal(f.type, 'INCONSISTENT_DATA');
+  assert.equal(f.correction.action, 'FLAG_FOR_COMPLETION');
 });
 
-test('missing status and reservation id are both reported', () => {
-  const records = [{ id: 'A', reservationId: '', date: '2026-12-01', status: null, cancelledAt: null }];
-  const [f] = detectAnomalies(records);
-  assert.equal(f.type, 'MISSING_DATA');
-  assert.deepEqual(f.highlightedFields, ['reservationId', 'status']);
+test('same surfer, same day, different start time is not a duplicate', () => {
+  const s = (id, startTime) => ({ ...base, id, waterman: 'a', startTime, endTime: null, declaredDuration: '01:00' });
+  assert.equal(detectAnomalies([s('A', '09:00'), s('B', '15:00')]).length, 0);
 });

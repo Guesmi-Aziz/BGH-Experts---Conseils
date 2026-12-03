@@ -1,5 +1,5 @@
 import { Calculator, CalendarClock } from 'lucide-react';
-import { formatDateTime, formatNumber, unitLabel } from '../../lib/format';
+import { formatDateTime, formatValue, unitLabel } from '../../lib/format';
 import { Skeleton } from '../ui/Skeleton';
 import { VerificationStatus } from './VerificationStatus';
 
@@ -21,7 +21,7 @@ export function ResultSummary({ result, statistics, loading }) {
         <p className="eyebrow">Résultat contrôlé · {result.id}</p>
         <h2 id="result-name" className="result-summary__name">{result.name}</h2>
         <p className="result-summary__value">
-          <span className="result-summary__number">{formatNumber(result.originalValue)}</span>
+          <span className="result-summary__number">{formatValue(result.originalValue, result.unit)}</span>
           <span className="result-summary__unit">{unitLabel(result, result.originalValue)}</span>
           <span className="result-summary__tag">Résultat initial</span>
         </p>
@@ -30,7 +30,7 @@ export function ResultSummary({ result, statistics, loading }) {
           {result.calculatedAt && (
             <span className="meta-item">
               <CalendarClock size={15} aria-hidden="true" />
-              Calculé le {formatDateTime(result.calculatedAt)}
+              Dernière session reçue le {formatDateTime(result.calculatedAt)}
             </span>
           )}
         </div>
@@ -45,7 +45,7 @@ export function ResultSummary({ result, statistics, loading }) {
               {result.inputs.map((input) => (
                 <div key={input.label} className="inputs__row">
                   <dt>{input.label}</dt>
-                  <dd>{formatNumber(input.value)}</dd>
+                  <dd>{formatValue(input.value, input.unit)}</dd>
                 </div>
               ))}
             </dl>

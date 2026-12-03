@@ -9,7 +9,7 @@ export const DECISION_OPTIONS = {
     tone: 'success',
     description:
       'La correction proposée sera enregistrée comme acceptée. Cette décision est tracée dans l’historique.',
-    placeholder: 'Ex. : Le doublon de la réservation R104 est confirmé, il est légitime de l’exclure du calcul.',
+    placeholder: 'Ex. : Les deux sessions ont été reçues à 47 s d’intervalle, c’est un renvoi automatique : la session ne doit compter qu’une fois.',
     confirm: 'Confirmer l’acceptation',
   },
   REVIEW: {
@@ -19,7 +19,7 @@ export const DECISION_OPTIONS = {
     description:
       'Aucune correction ne sera appliquée. L’anomalie restera visible avec le statut « À vérifier ».',
     placeholder:
-      'Ex. : Les deux enregistrements se ressemblent, mais je dois vérifier s’il s’agit de deux réservations distinctes.',
+      'Ex. : Je préfère contacter le surfeur·euse pour confirmer la durée réelle avant de corriger.',
     confirm: 'Confirmer — laisser à vérifier',
   },
 };

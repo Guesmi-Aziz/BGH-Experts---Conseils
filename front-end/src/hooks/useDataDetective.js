@@ -15,7 +15,7 @@ export function useDataDetective(resultId) {
     [resultId],
   );
   const sources = useAsync(
-    () => dataDetectiveApi.getSources(resultId).then((r) => r.records ?? []),
+    () => dataDetectiveApi.getSources(resultId).then((r) => ({ records: r.records ?? [], fields: r.fields })),
     [resultId],
   );
   const history = useAsync(
@@ -48,7 +48,7 @@ export function useAnomalyDetails(resultId, anomalyId) {
     return { ...listItem, ...detail };
   }, [resultId, anomalyId]);
   const sources = useAsync(
-    () => dataDetectiveApi.getSources(resultId).then((r) => r.records ?? []),
+    () => dataDetectiveApi.getSources(resultId).then((r) => ({ records: r.records ?? [], fields: r.fields })),
     [resultId],
   );
   const history = useAsync(

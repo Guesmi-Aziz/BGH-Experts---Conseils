@@ -61,7 +61,7 @@ export function AnomalyList({ resultId, anomalies, loading, error, onRetry }) {
                   <th scope="col">Anomalie</th>
                   <th scope="col">Type</th>
                   <th scope="col">Description</th>
-                  <th scope="col">Enregistrements</th>
+                  <th scope="col">Sessions</th>
                   <th scope="col">Gravité</th>
                   <th scope="col">Statut</th>
                   <th scope="col"><span className="sr-only">Action</span></th>

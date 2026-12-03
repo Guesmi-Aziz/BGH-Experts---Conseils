@@ -25,7 +25,7 @@ export default function DataDetectivePage() {
 
   const counts = {
     anomalies: anomalies.data?.length,
-    sources: sources.data?.length,
+    sources: sources.data?.records.length,
     history: history.data?.length,
   };
 
@@ -77,7 +77,7 @@ export default function DataDetectivePage() {
           {tab === 'anomalies' && (
             <>
               <p className="section-intro">
-                Anomalies détectées par les règles de contrôle sur les données ayant servi au calcul.
+                Anomalies détectées par les règles de contrôle sur les sessions ayant servi au calcul.
                 Sélectionnez-en une pour voir les preuves, simuler la correction et décider.
               </p>
               <AnomalyList
@@ -92,18 +92,19 @@ export default function DataDetectivePage() {
           {tab === 'sources' && (
             <>
               <p className="section-intro">
-                Données d’origine, telles qu’elles ont été utilisées pour le calcul. Elles ne sont jamais
-                modifiées ici : les enregistrements suspects sont simplement surlignés.
+                Sessions de surf d’origine, telles qu’elles ont été reçues et utilisées pour le calcul. Elles ne
+                sont jamais modifiées ici : les sessions suspectes sont simplement surlignées.
               </p>
               <SourceDataTable
-                records={sources.data}
+                records={sources.data?.records}
+                fields={sources.data?.fields}
                 highlights={highlights}
                 loading={sources.loading}
                 error={sources.error}
                 onRetry={sources.reload}
                 searchable
                 allowFilter
-                caption="Enregistrements sources"
+                caption="Sessions sources"
               />
             </>
           )}

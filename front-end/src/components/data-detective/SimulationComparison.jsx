@@ -1,5 +1,5 @@
 import { ArrowRight, FlaskConical, Info, Play, RotateCw } from 'lucide-react';
-import { formatNumber, formatSigned, unitLabel, withUnit } from '../../lib/format';
+import { formatValue, unitLabel, withUnit } from '../../lib/format';
 import { ErrorState } from '../ui/States';
 import { Skeleton } from '../ui/Skeleton';
 
@@ -7,6 +7,7 @@ const trend = (d) => (typeof d !== 'number' || d === 0 ? 'flat' : d > 0 ? 'up' :
 
 export function SimulationComparison({ result, simulation, loading, error, onRun, accepted }) {
   const hasRun = Boolean(simulation);
+  const unitOf = simulation?.unit ?? result?.unit;
 
   return (
     <section className="card panel simulation" aria-labelledby="sim-title" aria-busy={loading}>
@@ -46,19 +47,19 @@ export function SimulationComparison({ result, simulation, loading, error, onRun
           <div className="sim-grid">
             <div className="sim-card sim-card--original">
               <p className="sim-card__label">Résultat initial</p>
-              <p className="sim-card__value">{formatNumber(simulation.originalValue)}</p>
+              <p className="sim-card__value">{formatValue(simulation.originalValue, unitOf)}</p>
               <p className="sim-card__unit">{unitLabel(result, simulation.originalValue)}</p>
               <span className="sim-card__tag">Valeur actuellement affichée</span>
             </div>
 
             <div className={`sim-delta sim-delta--${trend(simulation.difference)}`} aria-hidden="true">
               <ArrowRight size={20} />
-              <span>{formatSigned(simulation.difference)}</span>
+              <span>{formatValue(simulation.difference, unitOf, { signed: true })}</span>
             </div>
 
             <div className="sim-card sim-card--estimated">
               <p className="sim-card__label">Résultat estimé après correction</p>
-              <p className="sim-card__value">{formatNumber(simulation.estimatedValue)}</p>
+              <p className="sim-card__value">{formatValue(simulation.estimatedValue, unitOf)}</p>
               <p className="sim-card__unit">{unitLabel(result, simulation.estimatedValue)}</p>
               <span className="sim-card__tag sim-card__tag--sim">
                 <FlaskConical size={13} aria-hidden="true" />
@@ -91,10 +92,10 @@ export function SimulationComparison({ result, simulation, loading, error, onRun
                   {simulation.metrics.map((m) => (
                     <tr key={m.label}>
                       <td>{m.label}</td>
-                      <td className="num">{formatNumber(m.original)}</td>
-                      <td className="num strong">{formatNumber(m.estimated)}</td>
+                      <td className="num">{formatValue(m.original, m.unit)}</td>
+                      <td className="num strong">{formatValue(m.estimated, m.unit)}</td>
                       <td className={`num delta-text delta-text--${trend(m.difference)}`}>
-                        {m.difference === undefined ? '—' : formatSigned(m.difference)}
+                        {m.difference === undefined ? '—' : formatValue(m.difference, m.unit, { signed: true })}
                       </td>
                     </tr>
                   ))}

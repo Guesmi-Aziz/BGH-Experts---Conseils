@@ -1,48 +1,28 @@
 /**
- * Raw demonstration inputs only: the result configuration and the source
- * records as they were imported. Nothing here is derived — the displayed
- * value, anomalies and simulations are all computed from this data.
- *
- * Scenario: venue with 48 places; reservation R104 was imported twice
- * (REC-101, REC-102), REC-117 has no date, REC-133 is CONFIRMED but has a
- * cancellation date. REC-120 and REC-129 are genuinely cancelled.
+ * Demo inputs. Only raw data lives here; the displayed value, anomalies and
+ * simulations are computed from it.
+ *   - REAL: Biarritz bathing sites (data.gouv.fr) and hourly conditions (Open-Meteo)
+ *   - DEMO: surf sessions generated from those real conditions (see scripts/generateSessions.js)
  */
+import { readFileSync } from 'node:fs';
+
+const readJson = (file) => JSON.parse(readFileSync(new URL(`../../data/${file}`, import.meta.url), 'utf8'));
+
+export const bathingSites = readJson('sources/bathing-sites-biarritz.json');
+export const conditions = readJson('sources/conditions-cote-des-basques-2026-11.json');
+export const seedSessions = readJson('seed/sessions-cote-des-basques-2026-11.json').sessions;
 
 export const seedResults = [
   {
-    id: 'RESULT-001',
-    name: 'Places disponibles',
-    description: "Nombre de places encore réservables pour l'événement du 3 au 9 décembre 2026.",
-    unit: 'places',
-    unitSingular: 'place disponible',
-    unitPlural: 'places disponibles',
-    totalPlaces: 48,
-    calculatedAt: '2026-12-03T08:30:00Z',
+    id: 'EXPO-CDB-2026-11',
+    name: 'Temps d’exposition cumulé',
+    description:
+      'Temps total passé dans l’eau par les surfeur·euse·s à la Côte des Basques (Biarritz) en novembre 2026, hors saison de surveillance officielle des eaux de baignade.',
+    spot: 'COTE DES BASQUES',
+    periodStart: '2026-11-01',
+    periodEnd: '2026-11-30',
+    unit: 'minutes',
+    unitSingular: 'dans l’eau',
+    unitPlural: 'dans l’eau',
   },
 ];
-
-function buildRecords() {
-  const cancelled = { 'REC-120': '2026-11-28', 'REC-129': '2026-11-28' };
-  const records = [];
-  let reservationNumber = 103;
-  for (let n = 101; n <= 138; n += 1) {
-    const id = `REC-${n}`;
-    const reservationId = n === 102 ? 'R104' : `R${++reservationNumber}`;
-    records.push({
-      id,
-      resultId: 'RESULT-001',
-      reservationId,
-      date: `2026-12-${String(1 + ((n * 7) % 9)).padStart(2, '0')}`,
-      status: cancelled[id] ? 'CANCELLED' : 'CONFIRMED',
-      cancelledAt: cancelled[id] ?? null,
-    });
-  }
-  const byId = Object.fromEntries(records.map((r) => [r.id, r]));
-  byId['REC-101'].date = '2026-12-03';
-  byId['REC-102'].date = '2026-12-03';
-  byId['REC-117'].date = null;
-  byId['REC-133'].cancelledAt = '2026-12-01';
-  return records;
-}
-
-export const seedRecords = buildRecords();

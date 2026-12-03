@@ -1,18 +1,33 @@
 import { transaction } from './db/connection.js';
-import { compareCalculations, computeAvailablePlaces, describeCalculation } from './domain/calculation.js';
+import { compareCalculations, computeExposure, describeCalculation, mergeEffects } from './domain/calculation.js';
 import { detectAnomalies } from './domain/detection.js';
+import { humanDuration } from './domain/time.js';
+import { spotLabel } from './domain/spots.js';
 import { badRequest, conflict, notFound } from './errors.js';
 
 const FINAL_STATUSES = new Set(['ACCEPTED', 'REJECTED']);
 const DECISION_TO_STATUS = { ACCEPT: 'ACCEPTED', REVIEW: 'NEEDS_REVIEW', REJECT: 'REJECTED' };
 const MAX_REASON_LENGTH = 2000;
 
-const plural = (n, singular, pluralForm) => (Math.abs(n) < 2 ? singular : pluralForm);
-const formatDiff = (n) => (n > 0 ? `+${n}` : String(n));
+/** Columns of the source evidence, so the frontend does not hardcode the domain. */
+export const SESSION_FIELDS = [
+  { key: 'id', label: 'Session', type: 'id' },
+  { key: 'waterman', label: 'Surfeur·euse', type: 'text' },
+  { key: 'date', label: 'Date', type: 'date' },
+  { key: 'startTime', label: 'Début', type: 'time' },
+  { key: 'endTime', label: 'Fin', type: 'time' },
+  { key: 'declaredDuration', label: 'Durée déclarée', type: 'text' },
+  { key: 'submittedAt', label: 'Reçue le', type: 'timestamp' },
+  { key: 'waveHeight', label: 'Vagues (m)', type: 'number' },
+];
 
-/** API view of an anomaly (internal fields removed). */
+
+const publicResult = (r) => ({ ...r, spotLabel: spotLabel(r.spot) });
+
+const publicSession = ({ origin, spot, waterTemperature, ...rest }) => rest; // eslint-disable-line no-unused-vars
+
 function publicAnomaly(a) {
-  const { excludedRecordIds, resultId, ...rest } = a; // eslint-disable-line no-unused-vars
+  const { effect, resultId, ...rest } = a; // eslint-disable-line no-unused-vars
   return rest;
 }
 
@@ -22,22 +37,25 @@ function listItem(a) {
 }
 
 function simulationExplanation(anomaly, before, after) {
-  const diff = after.availablePlaces - before.availablePlaces;
-  if (diff === 0 && after.countedReservations === before.countedReservations) {
-    return `La correction proposée n’exclut aucun enregistrement du calcul : le résultat reste inchangé (${before.availablePlaces} ${plural(before.availablePlaces, 'place disponible', 'places disponibles')}). Elle permet seulement de documenter l’anomalie.`;
+  const diff = after.exposureMinutes - before.exposureMinutes;
+  const was = humanDuration(before.exposureMinutes);
+  const now = humanDuration(after.exposureMinutes);
+  if (diff === 0) {
+    return `La correction proposée ne change aucune durée prise en compte : le temps d’exposition reste de ${was}. Elle permet seulement de documenter l’anomalie.`;
   }
   const cause = {
-    DUPLICATE: `La réservation ${anomaly.originalData.reservationId} était comptée ${anomaly.originalData.recordsCount} fois. En ne la comptant qu’une seule fois`,
-    INCONSISTENT_DATA: `Si ${anomaly.affectedRecords.join(', ')} est bien annulée, elle ne doit pas être comptée. En l’excluant`,
+    DUPLICATE: `La même session était comptée ${anomaly.originalData.copies} fois. En ne la comptant qu’une seule fois`,
+    MISSING_DATA: `La session ${anomaly.affectedRecords[0]} n’était pas comptée faute de durée. En retenant la durée proposée`,
+    INCONSISTENT_DATA: `La durée déclarée de ${anomaly.affectedRecords[0]} contredit ses heures de début et de fin. En retenant la durée réelle`,
   }[anomaly.type] ?? 'En appliquant la correction proposée';
-  return `${cause}, les réservations confirmées comptées passent de ${before.countedReservations} à ${after.countedReservations} : ${formatDiff(diff)} ${plural(diff, 'place disponible', 'places disponibles')} (${before.availablePlaces} → ${after.availablePlaces}). Cette simulation est indépendante des autres anomalies.`;
+  return `${cause}, le temps d’exposition cumulé passe de ${was} à ${now} (${humanDuration(diff, { signed: true })}). Cette simulation est indépendante des autres anomalies.`;
 }
 
 export function createDataDetectiveService(repo, db) {
   const requireResult = (resultId) => {
     const result = repo.getResult(resultId);
     if (!result) throw notFound(`Résultat ${resultId} introuvable.`);
-    return result;
+    return publicResult(result);
   };
   const requireAnomaly = (anomalyId) => {
     const anomaly = repo.getAnomaly(anomalyId);
@@ -46,13 +64,13 @@ export function createDataDetectiveService(repo, db) {
   };
 
   return {
-    /** Runs detection on every result and stores new findings. Safe to call repeatedly. */
+    /** Runs detection on every result's sessions and stores new findings. Idempotent. */
     syncAnomalies() {
       const now = new Date().toISOString();
       transaction(db, () => {
-        for (const resultId of repo.listResultIds()) {
-          for (const finding of detectAnomalies(repo.listRecords(resultId))) {
-            repo.upsertAnomaly(resultId, finding, now);
+        for (const result of repo.listResults()) {
+          for (const finding of detectAnomalies(repo.listSessionsFor(result))) {
+            repo.upsertAnomaly(result.id, finding, now);
           }
         }
       });
@@ -60,32 +78,32 @@ export function createDataDetectiveService(repo, db) {
 
     getOverview(resultId) {
       const result = requireResult(resultId);
-      const records = repo.listRecords(resultId);
+      const sessions = repo.listSessionsFor(result);
       const anomalies = repo.listAnomalies(resultId);
-
-      const original = computeAvailablePlaces(result, records);
+      const original = computeExposure(sessions);
       const accepted = anomalies.filter((a) => a.status === 'ACCEPTED');
-      const corrected = computeAvailablePlaces(result, records, accepted.flatMap((a) => a.excludedRecordIds));
+      const corrected = computeExposure(sessions, mergeEffects(accepted.map((a) => a.effect)));
       const resolved = anomalies.filter((a) => FINAL_STATUSES.has(a.status)).length;
       const pending = anomalies.length - resolved;
+      const lastSubmission = sessions.map((s) => s.submittedAt).sort().at(-1);
 
-      const { totalPlaces, ...publicResult } = result; // eslint-disable-line no-unused-vars
       return {
         result: {
-          ...publicResult,
-          originalValue: original.availablePlaces,
-          ...describeCalculation(original),
-          currentValue: corrected.availablePlaces,
+          ...result,
+          originalValue: original.exposureMinutes,
+          ...describeCalculation(result, original),
+          calculatedAt: lastSubmission ?? null,
+          currentValue: corrected.exposureMinutes,
           appliedCorrections: accepted.map((a) => a.id),
           verificationStatus: pending > 0 ? 'TO_VERIFY' : 'VERIFIED',
         },
-        statistics: { totalRecords: records.length, anomalies: anomalies.length, resolved, pending },
+        statistics: { totalRecords: sessions.length, anomalies: anomalies.length, resolved, pending },
       };
     },
 
     getSources(resultId) {
-      requireResult(resultId);
-      return { records: repo.listRecords(resultId) };
+      const result = requireResult(resultId);
+      return { records: repo.listSessionsFor(result).map(publicSession), fields: SESSION_FIELDS };
     },
 
     listAnomalies(resultId) {
@@ -104,13 +122,14 @@ export function createDataDetectiveService(repo, db) {
         throw badRequest(`L’anomalie ${anomalyId} ne concerne pas le résultat ${resultId}.`);
       }
       const result = requireResult(anomaly.resultId);
-      const records = repo.listRecords(anomaly.resultId);
-      const before = computeAvailablePlaces(result, records);
-      const after = computeAvailablePlaces(result, records, anomaly.excludedRecordIds);
+      const sessions = repo.listSessionsFor(result);
+      const before = computeExposure(sessions);
+      const after = computeExposure(sessions, anomaly.effect);
       return {
-        originalValue: before.availablePlaces,
-        estimatedValue: after.availablePlaces,
-        difference: after.availablePlaces - before.availablePlaces,
+        originalValue: before.exposureMinutes,
+        estimatedValue: after.exposureMinutes,
+        difference: after.exposureMinutes - before.exposureMinutes,
+        unit: 'minutes',
         explanation: simulationExplanation(anomaly, before, after),
         metrics: compareCalculations(before, after),
         isSimulation: true,
@@ -125,7 +144,7 @@ export function createDataDetectiveService(repo, db) {
       if (cleanReason.length > MAX_REASON_LENGTH) {
         throw badRequest(`La justification ne doit pas dépasser ${MAX_REASON_LENGTH} caractères.`);
       }
-      const author = typeof user === 'string' && user.trim() ? user.trim().slice(0, 120) : 'Analyste';
+      const author = typeof user === 'string' && user.trim() ? user.trim().slice(0, 120) : 'Analyste Surfrider';
 
       return transaction(db, () => {
         const anomaly = requireAnomaly(anomalyId);
@@ -135,25 +154,12 @@ export function createDataDetectiveService(repo, db) {
         const createdAt = new Date().toISOString();
         repo.setAnomalyStatus(anomalyId, newStatus);
         const historyId = repo.insertDecision({
-          anomalyId,
-          resultId: anomaly.resultId,
-          decision,
-          previousStatus: anomaly.status,
-          newStatus,
-          reason: cleanReason,
-          user: author,
-          createdAt,
+          anomalyId, resultId: anomaly.resultId, decision, previousStatus: anomaly.status, newStatus,
+          reason: cleanReason, user: author, createdAt,
         });
         return {
-          success: true,
-          id: historyId,
-          anomalyId,
-          status: newStatus,
-          previousStatus: anomaly.status,
-          decision,
-          reason: cleanReason,
-          user: author,
-          createdAt,
+          success: true, id: historyId, anomalyId, status: newStatus, previousStatus: anomaly.status,
+          decision, reason: cleanReason, user: author, createdAt,
         };
       });
     },

@@ -11,7 +11,7 @@ export function AnomalyInfo({ anomaly }) {
     ['Statut', <AnomalyStatusBadge status={anomaly.status} />],
     ['Détectée le', formatDateTime(anomaly.detectedAt) ?? 'Non communiqué'],
     [
-      'Enregistrements concernés',
+      'Sessions concernées',
       <div className="chips">{anomaly.affectedRecords?.map((r) => <code key={r} className="chip">{r}</code>)}</div>,
     ],
   ];

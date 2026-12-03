@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { FlaskConical, LayoutDashboard, SearchCheck } from 'lucide-react';
+import { BarChart3, FlaskConical, SearchCheck, Waves } from 'lucide-react';
 import { isMockApi } from '../../services/dataDetectiveApi';
 import { DEFAULT_RESULT_ID as RESULT_ID } from '../../services/config';
 
@@ -15,21 +15,24 @@ export function AppLayout() {
       <a href="#main" className="skip-link">Aller au contenu</a>
       <header className="topbar">
         <div className="topbar__inner">
-          <NavLink to="/" className="brand" aria-label="Accueil — Réservations Horizon">
-            <span className="brand__logo" aria-hidden="true">H</span>
-            <span className="brand__name">Horizon<span className="brand__sub"> Réservations</span></span>
+          <NavLink to="/" className="brand" aria-label="Accueil — SurfLog">
+            <span className="brand__logo" aria-hidden="true"><Waves size={17} /></span>
+            <span className="brand__name">SurfLog<span className="brand__sub"> · données pour Surfrider</span></span>
           </NavLink>
           <nav className="nav" aria-label="Navigation principale">
+            <NavLink to="/sessions" className="nav__link">
+              <Waves size={16} aria-hidden="true" /> <span>Mes sessions</span>
+            </NavLink>
             <NavLink to="/" end className="nav__link">
-              <LayoutDashboard size={16} aria-hidden="true" /> <span>Tableau de bord</span>
+              <BarChart3 size={16} aria-hidden="true" /> <span>Tableau de bord</span>
             </NavLink>
             <NavLink to={`/data-detective/${RESULT_ID}`} className="nav__link">
               <SearchCheck size={16} aria-hidden="true" /> <span>Data Detective</span>
             </NavLink>
           </nav>
           {isMockApi && (
-            <span className="env-pill" title="Les données proviennent du jeu de démonstration (mock), pas du backend.">
-              <FlaskConical size={14} aria-hidden="true" /> <span>Données de démo</span>
+            <span className="env-pill" title="Hors ligne : instantané exporté du backend, ajout de session désactivé.">
+              <FlaskConical size={14} aria-hidden="true" /> <span>Mode démo hors ligne</span>
             </span>
           )}
         </div>
@@ -37,6 +40,18 @@ export function AppLayout() {
       <main id="main" className="main">
         <Outlet />
       </main>
+      <footer className="footer">
+        <p>
+          Sessions : données de <strong>démonstration</strong> (pseudonymes), générées à partir de conditions réelles.
+          Conditions de mer et météo :{' '}
+          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (CC BY 4.0).
+          Sites et classement des eaux de baignade :{' '}
+          <a href="https://www.data.gouv.fr/datasets/qualite-des-sites-de-baignade-1/" target="_blank" rel="noreferrer">
+            data.gouv.fr — Qualité des sites de baignade
+          </a>{' '}
+          (TACCT, Licence Ouverte 2.0).
+        </p>
+      </footer>
     </div>
   );
 }

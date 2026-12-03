@@ -10,7 +10,10 @@
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
     "seed": "node --disable-warning=ExperimentalWarning src/scripts/seed.js",
-    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\""
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
+    "fetch:sources": "node src/scripts/fetchSources.js",
+    "generate:sessions": "node src/scripts/generateSessions.js",
+    "export:mock": "node --disable-warning=ExperimentalWarning src/scripts/exportFrontendMock.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

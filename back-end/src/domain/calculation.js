@@ -1,41 +1,75 @@
+import { parseHHMM } from './time.js';
+import { frDate } from './time.js';
+
 /**
- * Business rule for the "Places disponibles" result:
- *   available places = total places − CONFIRMED records counted
- * `excludedRecordIds` lets callers apply corrections (simulated or accepted)
- * without ever modifying the source records.
+ * Business rule of the verified result:
+ *   exposure time = Σ declared durations of the sessions at the spot over the period.
+ * A session without a usable declared duration contributes nothing (and is counted
+ * as such). `effect` applies corrections (simulated or accepted) without ever
+ * modifying the sessions: { exclude: [ids], overrides: { id: minutes } }.
  */
-export function computeAvailablePlaces(result, records, excludedRecordIds = []) {
-  const excluded = new Set(excludedRecordIds);
-  const countedReservations = records.filter(
-    (r) => r.status === 'CONFIRMED' && !excluded.has(r.id),
-  ).length;
+export function computeExposure(sessions, effect = {}) {
+  const exclude = new Set(effect.exclude ?? []);
+  const overrides = effect.overrides ?? {};
+  let exposureMinutes = 0;
+  let countedSessions = 0;
+  let sessionsWithoutDuration = 0;
+  for (const s of sessions) {
+    if (exclude.has(s.id)) continue;
+    const minutes = s.id in overrides ? overrides[s.id] : parseHHMM(s.declaredDuration);
+    if (minutes === null || minutes === undefined) {
+      sessionsWithoutDuration += 1;
+      continue;
+    }
+    exposureMinutes += minutes;
+    countedSessions += 1;
+  }
   return {
-    totalPlaces: result.totalPlaces,
-    countedReservations,
-    availablePlaces: result.totalPlaces - countedReservations,
+    exposureMinutes,
+    countedSessions,
+    sessionsWithoutDuration,
+    averageMinutes: countedSessions ? Math.round(exposureMinutes / countedSessions) : 0,
   };
 }
 
-export function describeCalculation(calc) {
+/** Merges several correction effects (e.g. every accepted anomaly). */
+export function mergeEffects(effects) {
+  return effects.reduce(
+    (acc, e) => ({
+      exclude: [...acc.exclude, ...(e.exclude ?? [])],
+      overrides: { ...acc.overrides, ...(e.overrides ?? {}) },
+    }),
+    { exclude: [], overrides: {} },
+  );
+}
+
+export function describeCalculation(result, calc) {
+  const missing = calc.sessionsWithoutDuration
+    ? ` (${calc.sessionsWithoutDuration} session${calc.sessionsWithoutDuration > 1 ? 's' : ''} sans durée non comptée${calc.sessionsWithoutDuration > 1 ? 's' : ''})`
+    : '';
   return {
-    calculationRule: `Places totales (${calc.totalPlaces}) − Réservations confirmées comptées (${calc.countedReservations})`,
+    calculationRule:
+      `Somme des durées de baignade déclarées de ${calc.countedSessions} sessions${missing} — ` +
+      `${result.spotLabel}, du ${frDate(result.periodStart)} au ${frDate(result.periodEnd)}`,
     inputs: [
-      { label: 'Places totales', value: calc.totalPlaces },
-      { label: 'Réservations confirmées comptées', value: calc.countedReservations },
+      { label: 'Sessions comptées', value: calc.countedSessions, unit: 'sessions' },
+      { label: 'Sessions sans durée (non comptées)', value: calc.sessionsWithoutDuration, unit: 'sessions' },
+      { label: 'Durée moyenne par session', value: calc.averageMinutes, unit: 'minutes' },
     ],
   };
 }
 
 export function compareCalculations(before, after) {
-  const metric = (label, key) => ({
+  const metric = (label, key, unit) => ({
     label,
+    unit,
     original: before[key],
     estimated: after[key],
     difference: after[key] - before[key],
   });
   return [
-    metric('Places disponibles', 'availablePlaces'),
-    metric('Réservations comptées', 'countedReservations'),
-    metric('Places totales', 'totalPlaces'),
+    metric('Temps d’exposition cumulé', 'exposureMinutes', 'minutes'),
+    metric('Sessions comptées', 'countedSessions', 'sessions'),
+    metric('Durée moyenne par session', 'averageMinutes', 'minutes'),
   ];
 }
