@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { Database, History, SearchCheck } from 'lucide-react';
-import { useDataDetective } from '../../hooks/useDataDetective';
+import { useAnomalyImpacts, useDataDetective } from '../../hooks/useDataDetective';
+import { InvestigationSteps } from '../../components/data-detective/InvestigationSteps';
 import { ResultSummary } from '../../components/data-detective/ResultSummary';
 import { StatisticsCards } from '../../components/data-detective/StatisticsCards';
 import { AnomalyList } from '../../components/data-detective/AnomalyList';
@@ -22,6 +23,16 @@ export default function DataDetectivePage() {
   const tab = TABS.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'anomalies';
   const { overview, anomalies, sources, history } = useDataDetective(resultId);
   const highlights = useMemo(() => buildHighlights(anomalies.data), [anomalies.data]);
+  const impacts = useAnomalyImpacts(resultId, anomalies.data);
+  const hasHistory = history.data?.length > 0;
+  const steps = [
+    { key: 'result', label: 'Résultat', state: 'done', to: '/' },
+    { key: 'anomalies', label: 'Anomalies', state: 'current' },
+    { key: 'evidence', label: 'Preuves', state: 'todo' },
+    { key: 'simulation', label: 'Simulation', state: 'todo' },
+    { key: 'decision', label: 'Décision', state: hasHistory ? 'done' : 'todo' },
+    { key: 'history', label: 'Historique', state: hasHistory ? 'done' : 'todo', to: '?tab=history' },
+  ];
 
   const counts = {
     anomalies: anomalies.data?.length,
@@ -41,6 +52,7 @@ export default function DataDetectivePage() {
   return (
     <div className="page">
       <DetectiveHeader />
+      <InvestigationSteps steps={steps} />
 
       {overview.error && !overview.data ? (
         <div className="card"><ErrorState error={overview.error} onRetry={overview.reload} /></div>
@@ -83,6 +95,7 @@ export default function DataDetectivePage() {
               <AnomalyList
                 resultId={resultId}
                 anomalies={anomalies.data}
+                impacts={impacts.data}
                 loading={anomalies.loading}
                 error={anomalies.error}
                 onRetry={anomalies.reload}

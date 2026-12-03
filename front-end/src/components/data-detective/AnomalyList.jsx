@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, PartyPopper, SearchX } from 'lucide-react';
 import { EmptyState, ErrorState } from '../ui/States';
 import { SkeletonRows } from '../ui/Skeleton';
+import { formatValue } from '../../lib/format';
 import { AnomalyStatusBadge, AnomalyTypeLabel, SeverityBadge } from './Badges';
 
 const FILTERS = [
@@ -11,7 +12,18 @@ const FILTERS = [
   { key: 'done', label: 'Traitées', match: (a) => a.status === 'ACCEPTED' || a.status === 'REJECTED' },
 ];
 
-export function AnomalyList({ resultId, anomalies, loading, error, onRetry }) {
+/** Backend-simulated impact of one anomaly's correction (not applied). */
+function ImpactCell({ simulation }) {
+  if (!simulation || typeof simulation.difference !== 'number') return <span className="muted">—</span>;
+  return (
+    <span className="impact-chip" title="Simulation — non appliquée">
+      <strong>{formatValue(simulation.difference, simulation.unit ?? 'minutes', { signed: true })}</strong>
+      <span>simulé</span>
+    </span>
+  );
+}
+
+export function AnomalyList({ resultId, anomalies, impacts, loading, error, onRetry }) {
   const [filter, setFilter] = useState('all');
   const visible = useMemo(
     () => (anomalies ?? []).filter(FILTERS.find((f) => f.key === filter).match),
@@ -63,6 +75,7 @@ export function AnomalyList({ resultId, anomalies, loading, error, onRetry }) {
                   <th scope="col">Description</th>
                   <th scope="col">Sessions</th>
                   <th scope="col">Gravité</th>
+                  <th scope="col">Impact</th>
                   <th scope="col">Statut</th>
                   <th scope="col"><span className="sr-only">Action</span></th>
                 </tr>
@@ -82,6 +95,7 @@ export function AnomalyList({ resultId, anomalies, loading, error, onRetry }) {
                       </div>
                     </td>
                     <td><SeverityBadge severity={a.severity} /></td>
+                    <td><ImpactCell simulation={impacts?.[a.id]} /></td>
                     <td><AnomalyStatusBadge status={a.status} /></td>
                     <td className="cell-action">
                       <Link to={linkTo(a)} className="btn btn--ghost btn--sm" aria-label={`Inspecter l’anomalie ${a.id}`}>
@@ -107,6 +121,7 @@ export function AnomalyList({ resultId, anomalies, loading, error, onRetry }) {
                   <div className="anomaly-card__meta">
                     <AnomalyTypeLabel type={a.type} />
                     <SeverityBadge severity={a.severity} />
+                    <ImpactCell simulation={impacts?.[a.id]} />
                   </div>
                   <div className="chips">
                     {a.affectedRecords?.map((r) => <code key={r} className="chip">{r}</code>)}

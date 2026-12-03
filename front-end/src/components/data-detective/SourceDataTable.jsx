@@ -29,7 +29,8 @@ function renderValue(type, value) {
 }
 
 /**
- * Read-only view of the original source records.
+ * Read-only view of the original source records. `activeId` gently highlights
+ * one record (e.g. hovered in the reception timeline).
  * `highlights` maps a record id to { fields: string[] | null, anomalyIds: string[] }
  * — built from backend anomaly data (affectedRecords / highlightedFields).
  * Records are never hidden or altered; `onlyHighlighted` is a user-controlled filter.
@@ -45,6 +46,7 @@ export function SourceDataTable({
   allowFilter = false,
   caption,
   missingIsSuspicious = true,
+  activeId,
 }) {
   const [query, setQuery] = useState('');
   const [onlyHighlighted, setOnlyHighlighted] = useState(false);
@@ -107,7 +109,10 @@ export function SourceDataTable({
               const hl = highlights[record.id];
               const fieldFlagged = (key) => Boolean(hl && (!hl.fields || hl.fields.includes(key)));
               return (
-                <tr key={record.id} className={hl ? 'row-flagged' : undefined}>
+                <tr
+                  key={record.id}
+                  className={[hl ? 'row-flagged' : '', activeId === record.id ? 'is-selected' : ''].join(' ').trim() || undefined}
+                >
                   {columns.map(({ key, type }) => {
                     const display = renderValue(type, record[key]);
                     const missing = display === null;

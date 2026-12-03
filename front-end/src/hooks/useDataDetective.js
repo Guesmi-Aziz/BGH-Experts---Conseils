@@ -105,3 +105,25 @@ export function useDecision(anomalyId) {
   );
   return { submit, submitting };
 }
+
+/**
+ * Estimated impact of each anomaly's proposed correction, from the backend
+ * simulation endpoint (read-only: nothing is applied). Each simulation is
+ * independent of the others, so impacts are shown per anomaly, never summed.
+ * A failed simulation only hides that anomaly's impact.
+ */
+export function useAnomalyImpacts(resultId, anomalies) {
+  const key = (anomalies ?? []).map((a) => a.id).join(',');
+  return useAsync(async () => {
+    if (!key) return {};
+    const entries = await Promise.all(
+      key.split(',').map((id) =>
+        dataDetectiveApi
+          .simulateCorrection(id, resultId)
+          .then((sim) => [id, sim])
+          .catch(() => [id, null]),
+      ),
+    );
+    return Object.fromEntries(entries);
+  }, [resultId, key]);
+}

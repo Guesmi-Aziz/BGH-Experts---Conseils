@@ -9,9 +9,9 @@ export function DecisionPanel({ anomaly, decisions = [], simulated, onDecide }) 
   const latest = decisions[0];
 
   return (
-    <section className="card panel decision" aria-labelledby="decision-title">
+    <section className={`card panel decision is-${anomaly.status}`} aria-labelledby="decision-title">
       <h2 id="decision-title" className="panel__title">
-        <Gavel size={18} aria-hidden="true" /> Votre décision
+        <Gavel size={18} aria-hidden="true" /> {isFinal ? 'Décision enregistrée' : 'Votre décision'}
       </h2>
 
       <div className="decision__status">
@@ -19,12 +19,14 @@ export function DecisionPanel({ anomaly, decisions = [], simulated, onDecide }) 
       </div>
 
       {latest && (
-        <div className="decision__last">
+        <div className={`decision__last decision__last--${latest.decision}`}>
           <p className="decision__last-head">
             <DecisionBadge decision={latest.decision} />
-            <span>{formatDateTime(latest.createdAt)}{latest.user ? `, par ${latest.user}` : ''}</span>
+            <span>{formatDateTime(latest.createdAt)}</span>
           </p>
+          <p className="decision__label">Justification</p>
           <blockquote>« {latest.reason} »</blockquote>
+          <p className="decision__by">Par {latest.user ?? 'utilisateur non communiqué'} · <span className="mono">{latest.id}</span></p>
         </div>
       )}
 

@@ -1,10 +1,17 @@
-const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+/**
+ * The data describes a spot in Biarritz: every instant is shown in Paris time,
+ * whatever the viewer's machine timezone (backend timestamps are UTC).
+ */
+export const TIME_ZONE = 'Europe/Paris';
+
+const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TIME_ZONE });
 const dateTimeFmt = new Intl.DateTimeFormat('fr-FR', {
   day: '2-digit',
   month: 'short',
   year: 'numeric',
   hour: '2-digit',
   minute: '2-digit',
+  timeZone: TIME_ZONE,
 });
 const numberFmt = new Intl.NumberFormat('fr-FR');
 
@@ -18,8 +25,29 @@ export const formatDate = (value) => (toDate(value) ? dateFmt.format(toDate(valu
 export const formatDateTime = (value) =>
   toDate(value) ? dateTimeFmt.format(toDate(value)) : null;
 const stampFmt = new Intl.DateTimeFormat('fr-FR', {
-  day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: TIME_ZONE,
 });
+const clockFmt = new Intl.DateTimeFormat('fr-FR', {
+  hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: TIME_ZONE,
+});
+/** "11:25:47" — time of day to the second (Paris time). */
+export const formatClock = (value) => (toDate(value) ? clockFmt.format(toDate(value)) : null);
+
+/** Calendar dates ("2026-11-13") are days, not instants: format them in UTC so they never shift. */
+const dayFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayLongFmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const monthFmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const asDay = (date) => new Date(`${String(date).slice(0, 10)}T00:00:00Z`);
+export const formatDay = (date) => (date ? dayFmt.format(asDay(date)) : null);
+export const formatDayLong = (date) => (date ? dayLongFmt.format(asDay(date)) : null);
+export const formatMonth = (date) => (date ? monthFmt.format(asDay(date)) : null);
+
+/** "1 – 30 novembre 2026" for a period inside one month, else two full dates. */
+export const formatPeriod = (start, end) => {
+  if (!start || !end) return null;
+  if (start.slice(0, 7) === end.slice(0, 7)) return `${Number(start.slice(8, 10))} – ${formatDay(end)}`;
+  return `${formatDay(start)} – ${formatDay(end)}`;
+};
 /** "13/11 11:25:47" — to the second, for evidence such as submission times. */
 export const formatTimestamp = (value) => (toDate(value) ? stampFmt.format(toDate(value)) : null);
 export const formatNumber = (value) =>
