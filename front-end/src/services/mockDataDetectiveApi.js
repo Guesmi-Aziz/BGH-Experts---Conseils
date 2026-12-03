@@ -38,6 +38,9 @@ function overview() {
   o.result.appliedCorrections = accepted;
   o.result.currentValue =
     o.result.originalValue + accepted.reduce((sum, id) => sum + snapshot.simulations[id].difference, 0);
+  for (const day of o.result.daily ?? []) {
+    day.anomalies = day.anomalies.map((a) => ({ ...a, status: state.statuses[a.id] ?? a.status }));
+  }
   return o;
 }
 

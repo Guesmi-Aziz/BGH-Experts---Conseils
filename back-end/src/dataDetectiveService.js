@@ -51,6 +51,27 @@ function simulationExplanation(anomaly, before, after) {
   return `${cause}, le temps d’exposition cumulé passe de ${was} à ${now} (${humanDuration(diff, { signed: true })}). Cette simulation est indépendante des autres anomalies.`;
 }
 
+/**
+ * Same calculation rule, applied day by day over the period: the days add up to
+ * originalValue. `anomalies` lists the anomalies touching a session of that day.
+ */
+function dailyBreakdown(result, sessions, anomalies) {
+  const days = [];
+  for (let d = new Date(`${result.periodStart}T00:00:00Z`); d <= new Date(`${result.periodEnd}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) {
+    const date = d.toISOString().slice(0, 10);
+    const daySessions = sessions.filter((s) => s.date === date);
+    const ids = new Set(daySessions.map((s) => s.id));
+    const calc = computeExposure(daySessions);
+    days.push({
+      date,
+      minutes: calc.exposureMinutes,
+      sessions: daySessions.length,
+      anomalies: anomalies.filter((a) => a.affectedRecords.some((id) => ids.has(id))).map((a) => ({ id: a.id, status: a.status })),
+    });
+  }
+  return days;
+}
+
 export function createDataDetectiveService(repo, db) {
   const requireResult = (resultId) => {
     const result = repo.getResult(resultId);
@@ -96,6 +117,7 @@ export function createDataDetectiveService(repo, db) {
           currentValue: corrected.exposureMinutes,
           appliedCorrections: accepted.map((a) => a.id),
           verificationStatus: pending > 0 ? 'TO_VERIFY' : 'VERIFIED',
+          daily: dailyBreakdown(result, sessions, anomalies),
         },
         statistics: { totalRecords: sessions.length, anomalies: anomalies.length, resolved, pending },
       };

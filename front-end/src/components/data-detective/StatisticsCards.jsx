@@ -11,14 +11,13 @@ const CARDS = [
 
 export function StatisticsCards({ statistics, loading }) {
   return (
-    <section className="stats" aria-label="Statistiques de vérification">
+    <section className="card stats" aria-label="Statistiques de vérification">
       {CARDS.map(({ key, label, icon: Icon, tone }) => (
-        <div key={key} className="card stat">
-          <span className={`stat__icon stat__icon--${tone}`}>
-            <Icon size={18} aria-hidden="true" />
-          </span>
+        <div key={key} className="stat">
           <div>
-            <p className="stat__label">{label}</p>
+            <p className="stat__label">
+              <Icon size={15} className={`stat__icon--${tone}`} aria-hidden="true" /> {label}
+            </p>
             {loading && !statistics ? (
               <Skeleton width={48} height={26} />
             ) : (

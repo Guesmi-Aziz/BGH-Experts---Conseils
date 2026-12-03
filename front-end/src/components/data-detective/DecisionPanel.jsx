@@ -22,7 +22,7 @@ export function DecisionPanel({ anomaly, decisions = [], simulated, onDecide }) 
         <div className="decision__last">
           <p className="decision__last-head">
             <DecisionBadge decision={latest.decision} />
-            <span>{formatDateTime(latest.createdAt)}{latest.user ? ` · ${latest.user}` : ''}</span>
+            <span>{formatDateTime(latest.createdAt)}{latest.user ? `, par ${latest.user}` : ''}</span>
           </p>
           <blockquote>« {latest.reason} »</blockquote>
         </div>

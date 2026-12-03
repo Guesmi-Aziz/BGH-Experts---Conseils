@@ -18,15 +18,17 @@ export function ResultSummary({ result, statistics, loading }) {
   return (
     <section className="card result-summary" aria-labelledby="result-name">
       <div className="result-summary__main">
-        <p className="eyebrow">Résultat contrôlé · {result.id}</p>
-        <h2 id="result-name" className="result-summary__name">{result.name}</h2>
+        <h2 id="result-name" className="result-summary__name">
+          {result.name}{result.spotLabel && <span className="result-summary__where">, {result.spotLabel}</span>}
+        </h2>
         <p className="result-summary__value">
           <span className="result-summary__number">{formatValue(result.originalValue, result.unit)}</span>
           <span className="result-summary__unit">{unitLabel(result, result.originalValue)}</span>
-          <span className="result-summary__tag">Résultat initial</span>
+          <span className="result-summary__tag">résultat initial</span>
         </p>
         <div className="result-summary__meta">
           <VerificationStatus result={result} statistics={statistics} />
+          <span className="meta-item mono">{result.id}</span>
           {result.calculatedAt && (
             <span className="meta-item">
               <CalendarClock size={15} aria-hidden="true" />
@@ -38,7 +40,7 @@ export function ResultSummary({ result, statistics, loading }) {
 
       {result.calculationRule && (
         <div className="result-summary__rule">
-          <p className="eyebrow"><Calculator size={14} aria-hidden="true" /> Règle de calcul</p>
+          <h3 className="result-summary__label"><Calculator size={15} aria-hidden="true" /> Règle de calcul</h3>
           <p className="formula">{result.calculationRule}</p>
           {result.inputs?.length > 0 && (
             <dl className="inputs">

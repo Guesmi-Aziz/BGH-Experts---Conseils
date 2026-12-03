@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, SearchCheck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export function DetectiveHeader({ backTo = '/', backLabel = 'Retour au tableau de bord', children }) {
   return (
@@ -8,10 +8,9 @@ export function DetectiveHeader({ backTo = '/', backLabel = 'Retour au tableau d
         <ArrowLeft size={16} aria-hidden="true" /> {backLabel}
       </Link>
       <div className="dd-header__row">
-        <span className="dd-header__logo" aria-hidden="true"><SearchCheck size={22} /></span>
         <div>
           <h1 className="page-title">Data Detective</h1>
-          <p className="page-subtitle">Comprendre, vérifier et faire confiance à vos données.</p>
+          <p className="page-subtitle">Vérifiez d’où vient un chiffre avant de le publier : sessions sources, anomalies, corrections et décisions.</p>
         </div>
         {children}
       </div>

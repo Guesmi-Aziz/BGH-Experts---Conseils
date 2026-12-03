@@ -37,7 +37,204 @@
       "calculatedAt": "2026-11-30T16:48:00Z",
       "currentValue": 4265,
       "appliedCorrections": [],
-      "verificationStatus": "TO_VERIFY"
+      "verificationStatus": "TO_VERIFY",
+      "daily": [
+        {
+          "date": "2026-11-01",
+          "minutes": 390,
+          "sessions": 4,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-02",
+          "minutes": 200,
+          "sessions": 2,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-03",
+          "minutes": 210,
+          "sessions": 2,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-04",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-05",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-06",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-07",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-08",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-09",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-10",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-11",
+          "minutes": 265,
+          "sessions": 3,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-12",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-13",
+          "minutes": 485,
+          "sessions": 5,
+          "anomalies": [
+            {
+              "id": "ANOM-001",
+              "status": "PENDING"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-14",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-15",
+          "minutes": 205,
+          "sessions": 3,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-16",
+          "minutes": 320,
+          "sessions": 4,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-17",
+          "minutes": 60,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-18",
+          "minutes": 505,
+          "sessions": 5,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-19",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-20",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-21",
+          "minutes": 420,
+          "sessions": 3,
+          "anomalies": [
+            {
+              "id": "ANOM-003",
+              "status": "PENDING"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "minutes": 0,
+          "sessions": 0,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-23",
+          "minutes": 135,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-24",
+          "minutes": 75,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-25",
+          "minutes": 105,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-26",
+          "minutes": 70,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-27",
+          "minutes": 175,
+          "sessions": 2,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-28",
+          "minutes": 270,
+          "sessions": 3,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-29",
+          "minutes": 80,
+          "sessions": 1,
+          "anomalies": []
+        },
+        {
+          "date": "2026-11-30",
+          "minutes": 295,
+          "sessions": 4,
+          "anomalies": [
+            {
+              "id": "ANOM-002",
+              "status": "PENDING"
+            }
+          ]
+        }
+      ]
     },
     "statistics": {
       "totalRecords": 46,
@@ -570,7 +767,7 @@
         "startTime",
         "submittedAt"
       ],
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     },
     {
       "id": "ANOM-002",
@@ -586,7 +783,7 @@
         "declaredDuration",
         "endTime"
       ],
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     },
     {
       "id": "ANOM-003",
@@ -603,7 +800,7 @@
         "endTime",
         "declaredDuration"
       ],
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     }
   ],
   "details": {
@@ -639,7 +836,7 @@
         "action": "EXCLUDE_DUPLICATE",
         "description": "Ne compter cette session qu’une fois : exclure SES-014 (envoi en double) et conserver SES-013."
       },
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     },
     "ANOM-002": {
       "id": "ANOM-002",
@@ -668,7 +865,7 @@
         "action": "ESTIMATE_MEDIAN",
         "description": "Estimer la durée à 1 h 25, la durée médiane des sessions fiables du spot sur la période (estimation à confirmer avec le surfeur·euse)."
       },
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     },
     "ANOM-003": {
       "id": "ANOM-003",
@@ -697,7 +894,7 @@
         "action": "USE_DURATION_FROM_TIMES",
         "description": "Retenir la durée calculée à partir des heures (1 h 15) au lieu de la durée déclarée (4 h 30)."
       },
-      "detectedAt": "2026-12-03T19:58:55.626Z"
+      "detectedAt": "2026-12-03T20:20:39.896Z"
     }
   },
   "simulations": {

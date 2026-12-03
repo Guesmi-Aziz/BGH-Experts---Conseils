@@ -105,7 +105,6 @@ export default function SessionsPage() {
     <div className="page">
       <header className="page-header">
         <div>
-          <p className="eyebrow"><Waves size={14} aria-hidden="true" /> Après la session</p>
           <h1 className="page-title">Mes sessions</h1>
           <p className="page-subtitle">
             Chaque session alimente les données de Surfrider.{' '}

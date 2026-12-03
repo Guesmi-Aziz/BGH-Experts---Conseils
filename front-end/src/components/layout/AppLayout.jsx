@@ -16,8 +16,8 @@ export function AppLayout() {
       <header className="topbar">
         <div className="topbar__inner">
           <NavLink to="/" className="brand" aria-label="Accueil — SurfLog">
-            <span className="brand__logo" aria-hidden="true"><Waves size={17} /></span>
-            <span className="brand__name">SurfLog<span className="brand__sub"> · données pour Surfrider</span></span>
+            <span className="brand__name">SurfLog</span>
+            <span className="brand__sub">Carnet de sessions pour Surfrider</span>
           </NavLink>
           <nav className="nav" aria-label="Navigation principale">
             <NavLink to="/sessions" className="nav__link">

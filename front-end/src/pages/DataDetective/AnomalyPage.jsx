@@ -87,7 +87,7 @@ export default function AnomalyPage() {
               <AnomalyStatusBadge status={a.status} />
             </div>
             <h2 className="anomaly-hero__title">
-              <span className="mono">{a.id}</span> · {a.description}
+              <span className="anomaly-hero__id mono">{a.id}</span> {a.description}
             </h2>
           </>
         ) : (

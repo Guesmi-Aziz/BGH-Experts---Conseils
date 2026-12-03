@@ -51,6 +51,16 @@ describe('overview', () => {
     assert.deepEqual(body.statistics, { totalRecords: 46, anomalies: 3, resolved: 0, pending: 3 });
   });
 
+  test('daily breakdown covers the period and adds up to the displayed value', async () => {
+    const { body } = await call('GET', dd(`/results/${RESULT}`));
+    const { daily } = body.result;
+    assert.equal(daily.length, 30);
+    assert.equal(daily[0].date, '2026-11-01');
+    assert.equal(daily.reduce((sum, d) => sum + d.minutes, 0), body.result.originalValue);
+    assert.equal(daily.reduce((sum, d) => sum + d.sessions, 0), body.statistics.totalRecords);
+    assert.deepEqual(daily.flatMap((d) => d.anomalies.map((a) => a.id)).sort(), ['ANOM-001', 'ANOM-002', 'ANOM-003']);
+  });
+
   test('unknown result → 404 with a message', async () => {
     const { status, body } = await call('GET', dd('/results/NOPE'));
     assert.equal(status, 404);
