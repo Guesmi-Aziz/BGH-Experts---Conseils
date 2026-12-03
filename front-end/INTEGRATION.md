@@ -1,5 +1,9 @@
 # Data Detective — Notes d'intégration backend
 
+Le backend de référence est dans [`../back-end`](../back-end/README.md). Il implémente ce contrat,
+y compris tous les champs optionnels ci-dessous. Il renvoie en plus `result.currentValue` (valeur
+après corrections acceptées) et `result.appliedCorrections`, que le frontend n'affiche pas encore.
+
 Le frontend parle au backend uniquement via `src/services/dataDetectiveApi.js`.
 Il choisit l'adaptateur selon l'environnement :
 
