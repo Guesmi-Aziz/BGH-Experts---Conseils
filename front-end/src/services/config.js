@@ -8,3 +8,6 @@ export const USE_MOCK =
 
 export const MOCK_LATENCY_MS = Number(env.VITE_MOCK_LATENCY_MS ?? 450);
 export const MOCK_FAIL_DECISIONS = env.VITE_MOCK_FAIL_DECISIONS === 'true';
+
+/** Result shown on the host dashboard (the one users can verify). */
+export const DEFAULT_RESULT_ID = env.VITE_RESULT_ID || 'RESULT-001';

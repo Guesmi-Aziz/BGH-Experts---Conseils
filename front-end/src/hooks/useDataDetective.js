@@ -42,7 +42,20 @@ export function useAnomalyDetails(resultId, anomalyId) {
     () => dataDetectiveApi.getSources(resultId).then((r) => r.records ?? []),
     [resultId],
   );
-  return { overview, anomaly, sources };
+  const history = useAsync(
+    () => dataDetectiveApi.getHistory(resultId).then((r) => r.history ?? []),
+    [resultId],
+  );
+
+  const { reload: reloadOverview } = overview;
+  const { reload: reloadAnomaly } = anomaly;
+  const { reload: reloadHistory } = history;
+  /** Refetch everything a decision can change (no optimistic updates). */
+  const refresh = useCallback(
+    () => Promise.all([reloadAnomaly(), reloadOverview(), reloadHistory()]),
+    [reloadAnomaly, reloadOverview, reloadHistory],
+  );
+  return { overview, anomaly, sources, history, refresh };
 }
 
 /** Simulation is an explicit, user-triggered, read-only action. */
